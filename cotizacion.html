@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotización de Jardinería y Plantas | Vivero Elizabeht Flores</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #12372A;
+      --primary-dark: #0A1F18;
+      --primary-light: #1B4D3E;
+      --accent-gold: #C59B27;
+      --accent-gold-light: #ECC876;
+      --gold-gradient: linear-gradient(135deg, #ECC876 0%, #C59B27 50%, #946E13 100%);
+      --bg-body: #ECEEF0;
+      --sheet-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #596574;
+      --border-color: #E2E8F0;
+      --border-accent: rgba(197, 155, 39, 0.35);
+      --font-title: 'Cinzel', serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 12px 60px;
+      line-height: 1.5;
+    }
+
+    /* BARRA SUPERIOR DE ACCIONES */
+    .top-actions-bar {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(18, 55, 42, 0.08);
+      border: 1px solid rgba(197, 155, 39, 0.2);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-pill i {
+      color: var(--accent-gold);
+      font-size: 1.25rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(18, 55, 42, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(18, 55, 42, 0.3);
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #12372A;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(197, 155, 39, 0.25);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(197, 155, 39, 0.4);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1EBE5D;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background: #F8FAFC;
+      color: var(--text-main);
+    }
+
+    /* HOJA DE COTIZACIÓN PROFESIONAL */
+    .quote-sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--sheet-bg);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(197, 155, 39, 0.3);
+      position: relative;
+      overflow: hidden;
+      padding: 45px 50px;
+    }
+
+    /* Borde superior dorado y verde decorativo */
+    .quote-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: var(--gold-gradient);
+    }
+
+    /* ENCABEZADO DE LA COTIZACIÓN */
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 25px;
+      border-bottom: 2px solid #F1F5F9;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .company-info {
+      max-width: 480px;
+    }
+
+    .company-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .company-logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(18, 55, 42, 0.25);
+    }
+
+    .company-name {
+      font-family: var(--font-title);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1.5px;
+      line-height: 1.2;
+    }
+
+    .company-tagline {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .company-details {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .company-details p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .company-details i {
+      color: var(--accent-gold);
+      width: 14px;
+    }
+
+    /* DATOS DEL FOLIO Y FECHA */
+    .quote-meta-card {
+      background: #F8FAF7;
+      border: 1px solid rgba(18, 55, 42, 0.12);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: right;
+      min-width: 250px;
+    }
+
+    .quote-title {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: 0.84rem;
+      margin-top: 5px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .meta-folio-pill {
+      display: inline-block;
+      background: var(--gold-gradient);
+      color: #12372A;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    /* SECCIÓN DE DATOS DEL CLIENTE */
+    .client-section {
+      background: #FAFAF8;
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 30px;
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-mini-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .client-field label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .client-input {
+      width: 100%;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .client-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(18, 55, 42, 0.15);
+    }
+
+    /* TABLA DE CONCEPTOS */
+    .table-container {
+      margin-bottom: 25px;
+      overflow-x: auto;
+    }
+
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .quote-table thead th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 12px 14px;
+    }
+
+    .quote-table thead th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    .quote-table thead th:last-child {
+      border-top-right-radius: 8px;
+      text-align: right;
+    }
+
+    .quote-table tbody tr {
+      border-bottom: 1px solid #E5E7EB;
+      transition: background 0.15s;
+    }
+
+    .quote-table tbody tr:hover {
+      background: #F9FAFB;
+    }
+
+    .quote-table td {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    .col-num {
+      width: 38px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .col-qty {
+      width: 70px;
+      text-align: center;
+    }
+
+    .col-desc {
+      min-width: 280px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .item-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      background: #E8F5E9;
+      color: #1B5E20;
+    }
+
+    .badge-service {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+
+    .badge-material {
+      background: #EFEBE9;
+      color: #4E342E;
+    }
+
+    .item-subtitle {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .col-price {
+      width: 120px;
+      text-align: right;
+    }
+
+    .col-total {
+      width: 130px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .col-action {
+      width: 40px;
+      text-align: center;
+    }
+
+    .btn-del-row {
+      background: none;
+      border: none;
+      color: #EF4444;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+      padding: 4px;
+      font-size: 0.95rem;
+    }
+
+    .btn-del-row:hover {
+      opacity: 1;
+    }
+
+    /* INPUTS EN TABLA EDITABLE */
+    .table-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 5px;
+      font-family: inherit;
+      font-size: inherit;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .table-input:hover {
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+    }
+
+    .table-input:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(18, 55, 42, 0.15);
+    }
+
+    .table-input.num {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .table-input.center {
+      text-align: center;
+    }
+
+    /* BARRA PARA AGREGAR FILA */
+    .table-footer-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 10px;
+      margin-bottom: 25px;
+    }
+
+    .btn-add-item {
+      background: #F0FDF4;
+      color: #166534;
+      border: 1px dashed #86EFAC;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-add-item:hover {
+      background: #DCFCE7;
+      border-color: #4ADE80;
+    }
+
+    /* BLOQUE INFERIOR: CONDICIONES Y TOTALES */
+    .quote-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .quote-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CONDICIONES COMERCIALES */
+    .terms-box {
+      background: #F8FAF7;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(18, 55, 42, 0.1);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .terms-title {
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terms-list {
+      list-style: none;
+    }
+
+    .terms-list li {
+      margin-bottom: 7px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #4B5563;
+    }
+
+    .terms-list li i {
+      color: var(--accent-gold);
+      margin-top: 4px;
+      font-size: 0.75rem;
+    }
+
+    /* TOTALES */
+    .totals-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .total-row:last-child {
+      border-bottom: none;
+    }
+
+    .total-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .total-val {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .grand-total-row {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 2px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .grand-total-label {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .grand-total-val {
+      font-family: var(--font-body);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .currency-tag {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .tax-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* PIE DE FIRMAS Y QR */
+    .quote-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .signature-block {
+      text-align: center;
+      width: 220px;
+    }
+
+    .signature-line {
+      height: 1px;
+      background: #9CA3AF;
+      margin-bottom: 6px;
+    }
+
+    .signature-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .signature-role {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-qr-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F9FAFB;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #E5E7EB;
+    }
+
+    .qr-img {
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      background: white;
+      padding: 3px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .qr-info {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .qr-info strong {
+      color: var(--primary);
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    /* ESTILOS DE IMPRESIÓN (PDF / PRINT) */
+    @media print {
+      body {
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #000 !important;
+      }
+
+      .top-actions-bar,
+      .btn-add-item,
+      .col-action,
+      .btn-del-row,
+      .tax-toggle-wrap {
+        display: none !important;
+      }
+
+      .quote-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 20px 25px !important;
+        margin: 0 !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+
+      .quote-table thead th {
+        background: #12372A !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .meta-folio-pill {
+        border: 1px solid #C59B27 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .table-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .client-input {
+        border: 1px solid #E5E7EB !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE HERRAMIENTAS Y ACCIONES -->
+  <header class="top-actions-bar">
+    <div class="brand-pill">
+      <i class="fas fa-file-invoice-dollar"></i>
+      <span>Cotizador Profesional &middot; Vivero Elizabeht Flores</span>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-gold" onclick="window.print()" title="Genera el archivo en PDF o imprime en papel membretado">
+        <i class="fas fa-file-pdf"></i> Imprimir / Guardar PDF
+      </button>
+
+      <button class="btn btn-whatsapp" onclick="enviarWhatsApp()" title="Enviar resumen por WhatsApp al cliente">
+        <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+      </button>
+
+      <button class="btn btn-outline" onclick="reiniciarOriginal()" title="Restaurar datos de la nota original">
+        <i class="fas fa-rotate-left"></i> Restablecer Nota
+      </button>
+
+      <a href="index.html" class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Volver a la Web
+      </a>
+    </div>
+  </header>
+
+  <!-- DOCUMENTO / HOJA FORMAL DE COTIZACIÓN -->
+  <main class="quote-sheet" id="quoteDoc">
+
+    <!-- CABECERA DE LA EMPRESA Y FOLIO -->
+    <section class="quote-header">
+      <div class="company-info">
+        <div class="company-logo-wrap">
+          <div class="company-logo-badge">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <div>
+            <h1 class="company-name">VIVERO ELIZABEHT FLORES</h1>
+            <div class="company-tagline">Venta de Plantas &middot; Jardinería &middot; Paisajismo</div>
+          </div>
+        </div>
+
+        <div class="company-details">
+          <p><i class="fas fa-location-dot"></i> Playa del Carmen, Quintana Roo, México</p>
+          <p><i class="fab fa-whatsapp"></i> +52 984 234 2665 &nbsp;|&nbsp; <i class="fas fa-phone"></i> Atención Directa</p>
+          <p><i class="fas fa-seedling"></i> Especialistas en plantas tropicales, tierra preparada y mantenimiento</p>
+        </div>
+      </div>
+
+      <div class="quote-meta-card">
+        <div class="quote-title">COTIZACIÓN</div>
+        <div class="meta-row">
+          <span class="meta-label">Folio:</span>
+          <span class="meta-folio-pill" id="folioText" contenteditable="true">COT-2026-0042</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Fecha:</span>
+          <span class="meta-value" id="fechaEmision"></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Vigencia:</span>
+          <span class="meta-value">15 Días Naturales</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS DEL CLIENTE (EDITABLES) -->
+    <section class="client-section">
+      <div class="section-mini-title">
+        <i class="fas fa-user-tie"></i> Información del Cliente y Ubicación del Proyecto
+      </div>
+      <div class="client-grid">
+        <div class="client-field">
+          <label for="clientName">Cliente / Razón Social:</label>
+          <input type="text" id="clientName" class="client-input" value="Cliente Residencial / Proyecto Jardín" placeholder="Nombre del cliente o empresa">
+        </div>
+        <div class="client-field">
+          <label for="clientLocation">Ubicación / Domicilio de Trabajo:</label>
+          <input type="text" id="clientLocation" class="client-input" value="Playa del Carmen, Q. Roo (Jardineras PB e Interior)" placeholder="Dirección del proyecto">
+        </div>
+        <div class="client-field">
+          <label for="clientContact">Atención a / Teléfono:</label>
+          <input type="text" id="clientContact" class="client-input" value="Propietario / Arq. Encargado" placeholder="Contacto de obra">
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA DE CONCEPTOS -->
+    <section class="table-container">
+      <table class="quote-table" id="itemsTable">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-qty">Cant.</th>
+            <th class="col-desc">Descripción del Concepto / Especie / Servicio</th>
+            <th class="col-price">P. Unitario</th>
+            <th class="col-total">Importe</th>
+            <th class="col-action"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Se genera dinámicamente con JavaScript -->
+        </tbody>
+      </table>
+
+      <div class="table-footer-actions">
+        <button type="button" class="btn-add-item" onclick="agregarFila()">
+          <i class="fas fa-plus-circle"></i> Agregar otro concepto a la cotización
+        </button>
+      </div>
+    </section>
+
+    <!-- CONDICIONES Y TOTALES -->
+    <section class="quote-bottom-grid">
+      <!-- CONDICIONES COMERCIALES Y DE SERVICIO -->
+      <div class="terms-box">
+        <div class="terms-title">
+          <i class="fas fa-handshake"></i> Condiciones y Garantías del Servicio
+        </div>
+        <ul class="terms-list">
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><strong>Anticipo y Liquidación:</strong> 50% de anticipo para compra y apartado de material/plantas, y 50% al finalizar la entrega y siembra.</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><strong>Plantas de Primera Calidad:</strong> Ejemplares sanos, aclimatados y fertilizados, aptos para interior y exterior.</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><strong>Mano de Obra Incluida:</strong> Desarraigo, acarreo de tierra, siembra profunda, perfilado y retapeo de jardineras.</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><strong>Limpieza de Área:</strong> Incluye retiro de desperdicios vegetales y plantas secas de las áreas intervenidas.</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><strong>Tiempo estimado de ejecución:</strong> 2 a 3 días hábiles tras recibir el anticipo.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- DESGLOSE DE TOTALES -->
+      <div class="totals-box">
+        <div class="total-row">
+          <span class="total-label">Subtotal Materiales y Plantas:</span>
+          <span class="total-val" id="subtotalPlantas">$0.00</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Subtotal Servicios y Mano de Obra:</span>
+          <span class="total-val" id="subtotalServicios">$0.00</span>
+        </div>
+        
+        <div class="total-row">
+          <span class="total-label">Subtotal Neto:</span>
+          <span class="total-val" id="subtotalTotal">$0.00</span>
+        </div>
+
+        <div class="tax-toggle-wrap">
+          <input type="checkbox" id="ivaCheckbox" onchange="calcularTotales()">
+          <label for="ivaCheckbox">Agregar IVA (+16% para Facturación)</label>
+        </div>
+
+        <div class="total-row" id="ivaRow" style="display: none;">
+          <span class="total-label">I.V.A. (16%):</span>
+          <span class="total-val" id="ivaAmount">$0.00</span>
+        </div>
+
+        <div class="grand-total-row">
+          <span class="grand-total-label">TOTAL:</span>
+          <div>
+            <span class="grand-total-val" id="grandTotal">$72,900.00</span>
+            <span class="currency-tag">MXN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIRMAS Y PIE DE PÁGINA -->
+    <footer class="quote-footer">
+      <div class="signature-block">
+        <div class="signature-line"></div>
+        <div class="signature-name">Vivero Elizabeht Flores</div>
+        <div class="signature-role">Dirección / Responsable de Obra</div>
+      </div>
+
+      <div class="signature-block">
+        <div class="signature-line"></div>
+        <div class="signature-name" id="sigClientName">Aceptación del Cliente</div>
+        <div class="signature-role">Firma de Conformidad</div>
+      </div>
+
+      <div class="contact-qr-block">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://wa.me/529842342665?text=Hola,%20tengo%20dudas%20o%20quiero%20aprobar%20la%20cotizaci%C3%B3n" alt="QR WhatsApp" class="qr-img">
+        <div class="qr-info">
+          <strong>¿Dudas o Aprobación?</strong>
+          <span>Escanea para WhatsApp</span><br>
+          <span>+52 984 234 2665</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Datos originales extraídos exactamente de la libreta del cliente:
+    const initialItems = [
+      {
+        cant: 100,
+        unidad: "pzas",
+        descripcion: "Lengua de Vaca (Sansevieria trifasciata)",
+        categoria: "planta",
+        precioUnitario: 80,
+        nota: "Planta de alta resistencia para jardineras interiores/exteriores"
+      },
+      {
+        cant: 20,
+        unidad: "pzas",
+        descripcion: "Hoja Elegante (Alocasia macrorrhizos / Oreja de Elefante)",
+        categoria: "planta",
+        precioUnitario: 170,
+        nota: "Ejemplares de porte arquitectónico y follaje frondoso"
+      },
+      {
+        cant: 30,
+        unidad: "pzas",
+        descripcion: "Hoja de Sandía (Peperomia argyreia / Caladium bicolor)",
+        categoria: "planta",
+        precioUnitario: 150,
+        nota: "Planta ornamental de follaje variegado y contraste visual"
+      },
+      {
+        cant: 30,
+        unidad: "pzas",
+        descripcion: "Palmeras Areca (Dypsis lutescens) para jardinera",
+        categoria: "planta",
+        precioUnitario: 350,
+        nota: "Ideales para cerramiento visual y follaje exuberante"
+      },
+      {
+        cant: 200,
+        unidad: "bultos",
+        descripcion: "Bultos de Tierra Negra Preparada y Cernida",
+        categoria: "material",
+        precioUnitario: 75,
+        nota: "Sustrato fértil enriquecido con materia orgánica para siembra"
+      },
+      {
+        cant: 3,
+        unidad: "pzas",
+        descripcion: "Palmeras (Extracción especializada / Sustitución)",
+        categoria: "servicio",
+        precioUnitario: 2500,
+        nota: "Maniobra y trabajo pesado en palmeras (extracción de cepellón y acarreo)"
+      },
+      {
+        cant: 1,
+        unidad: "bulto",
+        descripcion: "Bulto de Fertilizante Urea Granulada (Nitrógeno de alta asimilación)",
+        categoria: "material",
+        precioUnitario: 4000,
+        nota: "Nutrición vegetal de choque para enraizamiento y verdor intenso"
+      },
+      {
+        cant: 1,
+        unidad: "servicio",
+        descripcion: "Retiro de plantas muertas y limpieza profunda interior y exterior",
+        categoria: "servicio",
+        precioUnitario: 10000,
+        nota: "Desmonte, desenraizado, recolección de restos orgánicos y desalojo de residuos"
+      },
+      {
+        cant: 1,
+        unidad: "servicio",
+        descripcion: "Mano de obra para siembra de plantas y retapeo de tierra a jardineras (PB e interior)",
+        categoria: "servicio",
+        precioUnitario: 10000,
+        nota: "Nivelación, acondicionamiento de cepellones, siembra técnica y compactado"
+      }
+    ];
+
+    let items = JSON.parse(JSON.stringify(initialItems));
+
+    // Formato de moneda mexicana MXN
+    const formatMoney = (amount) => {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 2
+      }).format(amount);
+    };
+
+    // Renderizar la tabla de partidas
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      items.forEach((item, index) => {
+        const importe = (item.cant || 0) * (item.precioUnitario || 0);
+
+        let badgeClass = 'item-badge';
+        let badgeText = 'Planta';
+        if (item.categoria === 'servicio') {
+          badgeClass += ' badge-service';
+          badgeText = 'Servicio / M.O.';
+        } else if (item.categoria === 'material') {
+          badgeClass += ' badge-material';
+          badgeText = 'Insumo';
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="col-num">${index + 1}</td>
+          <td class="col-qty">
+            <input type="number" class="table-input center" value="${item.cant}" min="0" step="any" onchange="actualizarCantidad(${index}, this.value)">
+          </td>
+          <td class="col-desc">
+            <div class="item-title">
+              <input type="text" class="table-input" value="${item.descripcion}" onchange="actualizarDescripcion(${index}, this.value)">
+            </div>
+            <div class="item-subtitle">
+              <span class="${badgeClass}">${badgeText}</span>
+              <input type="text" class="table-input" style="font-size: 0.76rem; color: #6B7280; display: inline-block; width: calc(100% - 90px);" value="${item.nota || ''}" placeholder="Nota descriptiva..." onchange="actualizarNota(${index}, this.value)">
+            </div>
+          </td>
+          <td class="col-price">
+            <input type="number" class="table-input num" value="${item.precioUnitario}" min="0" step="any" onchange="actualizarPrecio(${index}, this.value)">
+          </td>
+          <td class="col-total">${formatMoney(importe)}</td>
+          <td class="col-action">
+            <button class="btn-del-row" onclick="eliminarFila(${index})" title="Eliminar fila">
+              <i class="fas fa-trash-can"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      calcularTotales();
+    }
+
+    // Actualizaciones de campos
+    function actualizarCantidad(index, val) {
+      items[index].cant = parseFloat(val) || 0;
+      renderTable();
+    }
+
+    function actualizarPrecio(index, val) {
+      items[index].precioUnitario = parseFloat(val) || 0;
+      renderTable();
+    }
+
+    function actualizarDescripcion(index, val) {
+      items[index].descripcion = val;
+    }
+
+    function actualizarNota(index, val) {
+      items[index].nota = val;
+    }
+
+    function eliminarFila(index) {
+      if (items.length <= 1) {
+        alert("La cotización debe tener al menos un concepto.");
+        return;
+      }
+      items.splice(index, 1);
+      renderTable();
+    }
+
+    function agregarFila() {
+      items.push({
+        cant: 1,
+        unidad: "pzas",
+        descripcion: "Nuevo Concepto / Planta",
+        categoria: "planta",
+        precioUnitario: 0,
+        nota: "Descripción detallada del concepto"
+      });
+      renderTable();
+    }
+
+    function reiniciarOriginal() {
+      if (confirm("¿Deseas restablecer los datos al presupuesto original de la libreta?")) {
+        items = JSON.parse(JSON.stringify(initialItems));
+        document.getElementById('clientName').value = "Cliente Residencial / Proyecto Jardín";
+        document.getElementById('clientLocation').value = "Playa del Carmen, Q. Roo (Jardineras PB e Interior)";
+        document.getElementById('ivaCheckbox').checked = false;
+        renderTable();
+      }
+    }
+
+    // Cálculos de totales
+    function calcularTotales() {
+      let subPlantas = 0;
+      let subServicios = 0;
+      let neto = 0;
+
+      items.forEach(item => {
+        const sub = (item.cant || 0) * (item.precioUnitario || 0);
+        neto += sub;
+        if (item.categoria === 'servicio') {
+          subServicios += sub;
+        } else {
+          subPlantas += sub;
+        }
+      });
+
+      const includeIva = document.getElementById('ivaCheckbox').checked;
+      const ivaRow = document.getElementById('ivaRow');
+      let iva = 0;
+
+      if (includeIva) {
+        iva = neto * 0.16;
+        ivaRow.style.display = 'flex';
+        document.getElementById('ivaAmount').textContent = formatMoney(iva);
+      } else {
+        ivaRow.style.display = 'none';
+      }
+
+      const granTotal = neto + iva;
+
+      document.getElementById('subtotalPlantas').textContent = formatMoney(subPlantas);
+      document.getElementById('subtotalServicios').textContent = formatMoney(subServicios);
+      document.getElementById('subtotalTotal').textContent = formatMoney(neto);
+      document.getElementById('grandTotal').textContent = formatMoney(granTotal);
+    }
+
+    // Configurar fecha de hoy
+    function setFechaHoy() {
+      const hoy = new Date();
+      const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      const fechaStr = `${hoy.getDate()} de ${meses[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+      document.getElementById('fechaEmision').textContent = fechaStr;
+    }
+
+    // Actualizar nombre de cliente en firma
+    document.getElementById('clientName').addEventListener('input', function(e) {
+      document.getElementById('sigClientName').textContent = e.target.value || "Aceptación del Cliente";
+    });
+
+    // Enviar resumen por WhatsApp
+    function enviarWhatsApp() {
+      const folio = document.getElementById('folioText').textContent.trim();
+      const cliente = document.getElementById('clientName').value.trim();
+      const total = document.getElementById('grandTotal').textContent;
+
+      let msg = `*COTIZACIÓN: ${folio}*\n`;
+      msg += `*VIVERO ELIZABEHT FLORES*\n`;
+      msg += `Playa del Carmen, Q. Roo\n`;
+      msg += `--------------------------------\n`;
+      msg += `*Cliente:* ${cliente}\n`;
+      msg += `*Fecha:* ${document.getElementById('fechaEmision').textContent}\n\n`;
+      msg += `*DESGLOSE DE CONCEPTOS:*\n`;
+
+      items.forEach((item, i) => {
+        const sub = (item.cant || 0) * (item.precioUnitario || 0);
+        msg += `${i + 1}. *${item.cant}x* ${item.descripcion} ($${item.precioUnitario} c/u) = *${formatMoney(sub)}*\n`;
+      });
+
+      msg += `--------------------------------\n`;
+      msg += `*TOTAL NETO:* ${total} MXN\n`;
+      msg += `--------------------------------\n`;
+      msg += `*Términos:* 50% de anticipo y 50% al finalizar entrega y siembra.\n`;
+      msg += `¡Quedamos a sus órdenes para comenzar su proyecto! 🌱✨`;
+
+      const encoded = encodeURI(msg);
+      window.open(`https://wa.me/?text=${encoded}`, '_blank');
+    }
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      setFechaHoy();
+      renderTable();
+    });
+  </script>
+</body>
+</html>
