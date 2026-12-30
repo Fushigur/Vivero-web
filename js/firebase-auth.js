@@ -1,9 +1,10 @@
+import { firebaseWebKey } from "./firebase-web.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
 import { initializeAuth, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
 
 import { projectId } from "./admin-access.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyDHasrMZXKWaJYQI9-evDYh59oANrp1UII",
+  apiKey: firebaseWebKey,
   authDomain: "vivero-web-3776a.firebaseapp.com",
   projectId,
   storageBucket: "vivero-web-3776a.firebasestorage.app",

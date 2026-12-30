@@ -38,3 +38,6 @@ Con Node 22.18 o posterior ejecuta `node scripts/build.mjs` y `node scripts/chec
 Para las tareas opcionales instala las herramientas con `npm install --prefix scripts`. Desde la raíz del proyecto usa `node scripts/photos.cjs` para convertir fotos nuevas y `node scripts/browser.cjs` para probar el contenedor con Edge. Las pruebas abren un perfil temporal y bloquean las solicitudes externas en la página.
 
 Las copias de AOS, Font Awesome Free y SweetAlert2 están en `assets/vendor` con sus licencias.
+
+## Fotos en producción
+Configura IMGBB_API_KEY en Netlify para Functions y vuelve a desplegar. Usa una clave nueva y revoca la anterior en ImgBB. No guardes claves de subida en Git. La función verifica la sesión con Firebase y acepta JPG y PNG de hasta 4 MB. Ejecuta node scripts/test-upload.mjs para probar con servicios simulados.

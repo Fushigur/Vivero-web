@@ -1,0 +1,21 @@
+﻿import assert from "node:assert/strict";
+import upload from "../netlify/functions/upload.mjs";
+import { adminUid } from "../js/admin-access.js";
+const request = (body, headers={authorization:"Bearer demo"}) => new Request("https://example.com/", {method:"POST",body,headers});
+let uid="otro", uploads=0;
+global.fetch=async url=>{
+ if (url.startsWith("https://identitytoolkit.googleapis.com/")) return Response.json({users:[{localId:uid}]});
+ uploads++;
+ return Response.json({data:{url:"https://i.ibb.co/example.jpg"}});
+};
+delete process.env.IMGBB_API_KEY;
+assert.equal((await upload(request("",{}))).status,401);
+assert.equal((await upload(request(""))).status,403);
+uid=adminUid;
+assert.equal((await upload(request(""))).status,503);
+process.env.IMGBB_API_KEY="demo";
+assert.equal((await upload(request("texto"))).status,415);
+assert.equal(uploads,0);
+assert.equal((await upload(request(Buffer.from("ffd8ff","hex")))).status,200);
+assert.equal(uploads,1);
+console.log("Pruebas simuladas de subida correctas");

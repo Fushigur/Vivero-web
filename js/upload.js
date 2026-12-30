@@ -1,21 +1,14 @@
-export async function uploadImage(selectedFile) {
-  const formData = new FormData();
-  formData.append("image", selectedFile);
+﻿import { auth } from "./firebase-auth.js";
 
-  const imbbResponse = await fetch(
-    "https://api.imgbb.com/1/upload?key=a54443db809f2172b0f1ab270b94eeff",
-    {
-      method: "POST",
-      body: formData,
-    },
-  );
-
-  const imgbbData = await imbbResponse.json();
-  if (!imgbbData.success) {
-    throw new Error(
-      "ImgBB falló: " +
-        (imgbbData.error ? imgbbData.error.message : "Desconocido"),
-    );
-  }
-  return imgbbData.data.url;
+export async function uploadImage(file) {
+  if (!auth.currentUser) throw new Error("Inicia sesión de nuevo.");
+  if (file.size > 4 * 1024 * 1024) throw new Error("Elige una foto de hasta 4 MB.");
+  const response = await fetch("/.netlify/functions/upload", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + await auth.currentUser.getIdToken() },
+    body: file,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.url) throw new Error(result.error || "No se pudo subir la foto.");
+  return result.url;
 }
