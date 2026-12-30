@@ -2240,7 +2240,7 @@
       }
 
       /* ===== MOVIL / TABLET CHICA ===== */
-      @media (max-width: 860px) {
+      @media (max-width: 1100px) {
         header {
           position: sticky;
           top: 0;
@@ -2454,43 +2454,6 @@
       }
 
       /* ================= NOVEDADES Y EFECTOS ================= */
-      /* Preloader */
-      #preloader {
-        position: fixed;
-        inset: 0;
-        background: var(--light);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 9999;
-        transition:
-          opacity 0.6s ease,
-          visibility 0.6s;
-      }
-      #preloader.fade-out {
-        opacity: 0;
-        visibility: hidden;
-      }
-      .spinner i {
-        font-size: 3rem;
-        color: var(--primary);
-        animation: pulseLeaf 1.5s infinite ease-in-out;
-      }
-      @keyframes pulseLeaf {
-        0% {
-          transform: scale(0.9);
-          opacity: 0.7;
-        }
-        50% {
-          transform: scale(1.1);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(0.9);
-          opacity: 0.7;
-        }
-      }
-
       /* Header Dinámico */
       header {
         transition: all 0.4s ease;
@@ -2504,7 +2467,7 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
       }
       /* Cuando inicia en móvil, es importante mantener color por legibilidad si el menú se usa */
-      @media (max-width: 860px) {
+      @media (max-width: 1100px) {
         header {
           background: rgba(255, 255, 255, 0.9);
           backdrop-filter: blur(14px);

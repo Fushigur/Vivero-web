@@ -1,4 +1,7 @@
-AOS.init({
+import { photo } from "./media.js";
+import { categorizedGallery } from "./gallery.js";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+window.AOS?.init({
         duration: 900,
         once: true,
       });
@@ -6,18 +9,26 @@ AOS.init({
       const menuBtn = document.getElementById("menuBtn");
       const mainNav = document.getElementById("mainNav");
 
-      menuBtn.addEventListener("click", () => {
-        mainNav.classList.toggle("show");
-        menuBtn.classList.toggle("active");
-      });
-
-      document.querySelectorAll("nav a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mainNav.classList.remove("show");
-          menuBtn.classList.remove("active");
-        });
-      });
-
+function toggleMenu(open) {
+  mainNav.classList.toggle("show", open);
+  menuBtn.classList.toggle("active", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+window.matchMedia("(max-width: 1100px)").addEventListener("change", () => {
+  toggleMenu(false);
+  headerEl.classList.toggle("scrolled", window.innerWidth > 1100 && window.scrollY > 50);
+});
+menuBtn.addEventListener("click", () => toggleMenu(!mainNav.classList.contains("show")));
+document.addEventListener("click", e => {
+  if (!menuBtn.contains(e.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && mainNav.classList.contains("show")) {
+    toggleMenu(false);
+    menuBtn.focus();
+  }
+});
       const counters = document.querySelectorAll(".counter");
       let countersStarted = false;
 
@@ -91,19 +102,33 @@ AOS.init({
         }
       });
 
+      document.querySelectorAll("[data-service]").forEach(link => {
+        link.addEventListener("click", () => {
+          document.getElementById("servicio").value = link.dataset.service;
+        });
+      });
+
       const faqItems = document.querySelectorAll(".faq-item");
 
       faqItems.forEach((item) => {
         const question = item.querySelector(".faq-question");
+        question.setAttribute("aria-expanded", String(item.classList.contains("active")));
         question.addEventListener("click", () => {
           faqItems.forEach((otherItem) => {
             if (otherItem !== item) {
               otherItem.classList.remove("active");
+              otherItem.querySelector("button").setAttribute("aria-expanded", "false");
             }
           });
-          item.classList.toggle("active");
+          question.setAttribute("aria-expanded", String(item.classList.toggle("active")));
         });
       });
+
+const whatsapp = document.querySelector(".btn-whatsapp");
+const heroActions = document.querySelector(".hero-actions");
+new IntersectionObserver(([entry]) => {
+  whatsapp.classList.toggle("near-actions", entry.isIntersecting);
+}, { rootMargin: "0px 0px 12px 0px" }).observe(heroActions);
 
       const btnTop = document.getElementById("btnTop");
 
@@ -242,162 +267,8 @@ AOS.init({
         }
       });
 
-// --- NEXT SCRIPT BLOCK --- 
 
-const categorizedGallery = [
-  {
-    title: "🌿 Plantas de Interior y Colección",
-    basePath: "./Vivero Ejido Photos/",
-    images: [
-      { file: "Nuevas fotos/Ficus lyrata hoja de violin.jpg", name: "Ficus Lyrata (Hoja de Violín)" },
-      { file: "Nuevas fotos/Zamioculca o planta ZZ.jpg", name: "Zamioculca (Planta ZZ)" },
-      { file: "Nuevas fotos/Ficus elastica variegado arbol de hule.jpg", name: "Ficus Elástica Variegado" },
-      { file: "Monstera en maceta.jpeg", name: "Monstera Deliciosa en Maceta" },
-      { file: "Nuevas fotos/Monstera adansonii o mascara de mono.jpg", name: "Monstera Adansonii / Máscara de Mono" },
-      { file: "Filodendeo princess.jpeg", name: "Filodendro Pink Princess" },
-      { file: "Filodendeo white princess.jpeg", name: "Filodendro White Princess" },
-      { file: "Filodendeo brasil.jpeg", name: "Filodendro Brasil" },
-      { file: "Nuevas fotos/Filodendro rojo imperial.jpg", name: "Filodendro Rojo Imperial" },
-      { file: "Nuevas fotos/Filodendro verde imperial.jpg", name: "Filodendro Verde Imperial" },
-      { file: "Nuevas fotos/Filodendro xanadu en maceta 1.jpg", name: "Filodendro Xanadú en Maceta" },
-      { file: "Costilla de adan o adonsai.jpeg", name: "Monstera Adansonii" },
-      { file: "Nuevas fotos/Aglonema rosa en maceta.jpg", name: "Aglonema Rosa en Maceta" },
-      { file: "Aglonema roja.jpeg", name: "Aglonema Roja Siam" },
-      { file: "Aglonemas.jpeg", name: "Aglonemas Variadas" },
-      { file: "Nuevas fotos/Croto petra en maceta.jpg", name: "Croto Petra Tropical" },
-      { file: "Nuevas fotos/Diefenbaquia o amoena.jpg", name: "Diefenbaquia Amoena" },
-      { file: "Nuevas fotos/Caladium bicolor rosa.jpg", name: "Caladium Bicolor Rosa" },
-      { file: "Caladium.jpeg", name: "Caladium Bicolor" },
-      { file: "Cuernos de alce.jpeg", name: "Helecho Cuerno de Alce" },
-      { file: "Despeinada pata de elefante.jpeg", name: "Pata de Elefante (Beaucarnea)" },
-      { file: "Nuevas fotos/Bambu de la suerte decorativo.jpg", name: "Bambú de la Suerte Decorativo" },
-      { file: "Nuevas fotos/Photos marble queen blanco.jpg", name: "Pothos Marble Queen Blanco" },
-      { file: "Nuevas fotos/Photos frondoso en maceta colgante.jpg", name: "Pothos Frondoso Colgante" },
-      { file: "Photos variegado.jpeg", name: "Teléfono / Pothos Variegado" },
-      { file: "Dracena marginata.jpeg", name: "Drácena Marginata" },
-      { file: "Dracena reflexa.jpeg", name: "Drácena Reflexa Pleomele" },
-      { file: "Dracena roja.jpeg", name: "Drácena Roja" },
-      { file: "Nuevas fotos/Dracena limon.jpg", name: "Drácena Limón" },
-      { file: "Palo de brasil.jpeg", name: "Palo de Brasil" },
-      { file: "Lengua de vaca variegada.jpeg", name: "Sansevieria Variegada" },
-      { file: "Lengua de vaca, espada o suedra.jpeg", name: "Sansevieria Espada de San Jorge" },
-      { file: "Hoja de sandia.jpeg", name: "Peperomia Sandía" },
-      { file: "Hoja elegante.jpeg", name: "Alocasia Hoja Elegante" },
-      { file: "Nuevas fotos/Pedilanthus o planta zigzag variegada.jpg", name: "Planta Zigzag Variegada" },
-      { file: "Nuevas fotos/Aralia conchita variegada.jpg", name: "Aralia Conchita Variegada" }
-    ]
-  },
-  {
-    title: "🌸 Flores, Bonsáis y Plantas de Sol",
-    basePath: "./Vivero Ejido Photos/",
-    images: [
-      { file: "Nuevas fotos/Bonsai arbol de la abundancia decorado.jpg", name: "Bonsái Árbol de la Abundancia" },
-      { file: "Bonsai de Bugambilias.jpeg", name: "Bonsái de Bugambilia Floral" },
-      { file: "Nuevas fotos/Bugambilia fiusha en maceta tejida.jpg", name: "Bugambilia Fiusha Tejida" },
-      { file: "Nuevas fotos/Bugambilia fiusha en pedestal.jpg", name: "Bugambilia Fiusha en Pedestal" },
-      { file: "Bungambilias sorpresa.jpeg", name: "Bugambilias Multicolor" },
-      { file: "Ademius o flor del desierto.jpeg", name: "Flor del Desierto (Adenium)" },
-      { file: "Nuevas fotos/Coleccion de coronas de cristo y adenium.jpg", name: "Coronas de Cristo & Adenium" },
-      { file: "Corona de cristo sin espinal.jpeg", name: "Corona de Cristo Sin Espinas" },
-      { file: "Flor de mayo.jpeg", name: "Flor de Mayo (Plumeria)" },
-      { file: "Flor de novia.jpeg", name: "Flor de Novia" },
-      { file: "Flor hawaiana.jpeg", name: "Hibisco / Flor Hawaiana" },
-      { file: "Nuevas fotos/Lirio leopardo ledebouria.jpg", name: "Lirio Leopardo (Ledebouria)" },
-      { file: "Lirio bola de fuego.jpeg", name: "Lirio Bola de Fuego" },
-      { file: "Lirio de agua.jpeg", name: "Lirio Acuático" },
-      { file: "Lirio persa.jpeg", name: "Lirio Persa" },
-      { file: "Lirio piña.jpeg", name: "Lirio Piña" },
-      { file: "Aldelfa fiusha.jpeg", name: "Adelfa Fiusha" },
-      { file: "Adelfa fiusha enana.jpeg", name: "Adelfa Fiusha Enana" },
-      { file: "Nuevas fotos/Cenizo de monterrey en bolsa.jpg", name: "Cenizo de Monterrey" },
-      { file: "Cenizo.jpeg", name: "Cenizo en Flor" },
-      { file: "Bicarias.jpeg", name: "Vincas / Bicarias" },
-      { file: "Nuevas fotos/Rocio colgante aptenia.jpg", name: "Rocío Colgante (Aptenia)" },
-      { file: "Mañanitas.jpeg", name: "Portulaca / Mañanitas" },
-      { file: "Tabachin.jpeg", name: "Tabachín Enano" },
-      { file: "Eliconia enana.jpeg", name: "Heliconia Enana" }
-    ]
-  },
-  {
-    title: "🌴 Palmas, Helechos y Follaje Tropical",
-    basePath: "./Vivero Ejido Photos/",
-    images: [
-      { file: "Nuevas fotos/Palmas arecas en macetas sobre grava.jpg", name: "Palmas Arecas sobre Grava" },
-      { file: "Nuevas fotos/Palmas arecas frondosas bajo malla.jpg", name: "Palmas Arecas bajo Malla" },
-      { file: "Palma areca.jpeg", name: "Palma Areca Tropical" },
-      { file: "Palma licuala.jpeg", name: "Palma Licuala Grandis" },
-      { file: "Nuevas fotos/Palma rubelina fenix enana.jpg", name: "Palma Fénix Rubelina Enana" },
-      { file: "Palma rubelina.jpeg", name: "Palma Fénix Rubelina" },
-      { file: "Palma botella.jpeg", name: "Palma Botella" },
-      { file: "Nuevas fotos/Palma camedor frondosa.jpg", name: "Palma Camedor Frondosa" },
-      { file: "Nuevas fotos/Palma viajera juvenil.jpg", name: "Palma Viajera Juvenil" },
-      { file: "Palma viajera.jpeg", name: "Palma del Viajero" },
-      { file: "Palma Rafi.jpeg", name: "Palma Raphia" },
-      { file: "Nuevas fotos/Cica revoluta enana.jpg", name: "Cica Revoluta Enana" },
-      { file: "Sika reina.jpeg", name: "Cica Reina Imperial" },
-      { file: "Nuevas fotos/Elecho espada o boston.jpg", name: "Helecho Espada / Boston" },
-      { file: "Elecho boston.jpeg", name: "Helecho Boston" },
-      { file: "Nuevas fotos/Elecho cilantro o culandrillo maceta.jpg", name: "Helecho Culantrillo en Maceta" },
-      { file: "Elecho cilantro o culandrillo.jpeg", name: "Helecho Culantrillo" },
-      { file: "Elecho peine.jpeg", name: "Helecho Peine" },
-      { file: "Esplumagos.jpeg", name: "Espárrago Plumoso" },
-      { file: "Nuevas fotos/Pino cipres y palma exterior.jpg", name: "Pino Ciprés & Palma" },
-      { file: "Pino cipres.jpeg", name: "Pino Ciprés Limón" },
-      { file: "Nuevas fotos/Pandano variegado en bolsa.jpg", name: "Pandano Variegado" }
-    ]
-  },
-  {
-    title: "🌵 Cáctus, Suculentas y Cítricos",
-    basePath: "./Vivero Ejido Photos/",
-    images: [
-      { file: "Nuevas fotos/Mesa de exhibicion de suculentas vivero.jpg", name: "Mesa de Suculentas Vivero" },
-      { file: "Nuevas fotos/Variedad de cactus pequenos y cactaceas.jpg", name: "Colección de Cáctus y Cactáceas" },
-      { file: "Nuevas fotos/Haworthia cebra en maceta terracota.jpg", name: "Haworthia Cebra en Terracota" },
-      { file: "Nuevas fotos/Cactus cola de rata en barda.jpg", name: "Cactus Cola de Rata" },
-      { file: "Nuevas fotos/Suculenta carnivora stapelia.jpg", name: "Suculenta Carnívora (Stapelia)" },
-      { file: "Sulenta Carnivora.jpeg", name: "Planta Suculenta Exótica" },
-      { file: "Suculenta viejito.jpeg", name: "Cactus Viejito" },
-      { file: "Variedad de suculentas.jpeg", name: "Colección de Suculentas" },
-      { file: "Nuevas fotos/Planta de cafe y suculenta monedita.jpg", name: "Planta de Café & Monedita" },
-      { file: "Variedad de citricos 1.jpeg", name: "Árbol de Limón con Fruto" },
-      { file: "Variedad de citricos 2.jpeg", name: "Naranjo Dulce Frutal" },
-      { file: "Variedad de citricos 3.jpeg", name: "Árbol de Mandarina" },
-      { file: "Variedad de citricos 4.jpeg", name: "Cítricos Listos para Sembrar" },
-      { file: "Variedad de citricos 5.jpeg", name: "Limón Persa Seleccionado" }
-    ]
-  },
-  {
-    title: "🏡 Trabajos de Jardinería y Paisajismo Real",
-    basePath: "./Vivero Ejido Photos/Trabajos de gardineria/",
-    images: [
-      { file: "Diseño de trabajos reales 1.jpeg", name: "Diseño con Rocallas y Suculentas" },
-      { file: "Diseño de trabajos reales 2.jpeg", name: "Paisajismo Perimetral con Palmas" },
-      { file: "Diseño de trabajos reales 3.jpeg", name: "Senderos y Jardineras Frontales" },
-      { file: "Diseño de trabajos reales 4.jpeg", name: "Jardinería Moderna de Entrada" },
-      { file: "Diseño de trabajos reales 5.jpeg", name: "Siembra y Renovación de Pasto" },
-      { file: "Diseño de trabajos reales 6.jpeg", name: "Jardines Residenciales Armoniosos" },
-      { file: "Diseño de trabajos reales 7.jpeg", name: "Composición de Follaje y Texturas" },
-      { file: "Mantenimientos reales 1.jpeg", name: "Poda y Mantenimiento Periódico" }
-    ]
-  },
-  {
-    title: "📍 Nuestro Vivero e Instalaciones",
-    basePath: "./Vivero Ejido Photos/",
-    images: [
-      { file: "Nuevas fotos/Vista general de vivero y plantas.jpg", name: "Vista General del Vivero" },
-      { file: "Nuevas fotos/Camino central de vivero.jpg", name: "Camino Central del Vivero" },
-      { file: "Nuevas fotos/Pasillo de vivero plantas de sombra.jpg", name: "Pasillo de Plantas de Sombra" },
-      { file: "Nuevas fotos/Area exterior con malla sombra.jpg", name: "Área Exterior con Malla Sombra" },
-      { file: "Nuevas fotos/Area de vivero con malla sombra 1.jpg", name: "Invernadero con Malla Sombra" },
-      { file: "Nuevas fotos/Entrada vivero y bonsais.jpg", name: "Entrada al Vivero y Bonsáis" },
-      { file: "Nuevas fotos/Exhibidor rustico de plantas vivero.jpg", name: "Exhibidor Rústico de Plantas" },
-      { file: "Nuevas fotos/Exhibidor con chefleras y macetas decoradas.jpg", name: "Exhibidor con Macetas Decoradas" },
-      { file: "Nuevas fotos/Tronco rustico exhibidor de vivero.jpg", name: "Tronco Rústico Exhibidor" },
-      { file: "Nuevas fotos/Cama de vivero de photos y plantas verdes.jpg", name: "Camas de Cultivo y Follaje" },
-      { file: "Nuevas fotos/Sendero de vivero con palma.jpg", name: "Sendero Botánico" }
-    ]
-  }
-];
+
 
       document.addEventListener("DOMContentLoaded", () => {
         const carouselsContainer = document.getElementById(
@@ -488,12 +359,12 @@ const categorizedGallery = [
             wrapper.setAttribute("data-aos", "fade-up");
 
             const h3 = document.createElement("h3");
-            h3.textContent = cat.title;
+            h3.textContent = cat.title.slice(cat.title.indexOf(" ") + 1);
 
             const carousel = document.createElement("div");
             carousel.className = "horizontal-carousel";
 
-            const fullPaths = cat.images.map((img) => `${cat.basePath}${img.file}`);
+            const fullPaths = cat.images.map((img) => photo(`${cat.basePath}${img.file}`));
 
             cat.images.forEach((imgObj, index) => {
               const item = document.createElement("div");
@@ -555,7 +426,9 @@ const categorizedGallery = [
             );
 
             setInterval(() => {
-              if (isHovered) return;
+              if (isHovered || reducedMotion.matches || document.hidden) return;
+              const bounds = carousel.getBoundingClientRect();
+              if (bounds.bottom < 0 || bounds.top > innerHeight) return;
               const maxScroll = carousel.scrollWidth - carousel.clientWidth;
               if (maxScroll <= 0) return;
 
@@ -568,40 +441,14 @@ const categorizedGallery = [
           });
         }
 
-        const catalogImages = document.querySelectorAll(
-          ".catalog-grid .product-image img",
-        );
-        if (catalogImages.length > 0) {
-          const catalogImgPaths = Array.from(catalogImages).map((img) =>
-            img.getAttribute("src"),
-          );
-          catalogImages.forEach((img, idx) => {
-            img.style.cursor = "zoom-in";
-            img.addEventListener("click", () => {
-              if (typeof openLightboxGallery === "function") {
-                openLightboxGallery(catalogImgPaths, idx);
-              }
-            });
-          });
-        }
       });
 
-// --- NEXT SCRIPT BLOCK --- 
 
-// Parallax Effect & Header Scrolled
-      const heroBg = document.querySelector(".hero-bg");
-      const headerEl = document.querySelector("header");
-
+const headerEl = document.querySelector("header");
       window.addEventListener("scroll", () => {
-        let scrolly = window.scrollY;
-
-        // Parallax Only in Hero context
-        if (heroBg && scrolly < window.innerHeight) {
-          heroBg.style.transform = `translateY(${scrolly * 0.4}px)`;
-        }
-
+        const scrolly = window.scrollY;
         // Header (only for non-mobile where header starts transparent)
-        if (window.innerWidth > 860) {
+        if (window.innerWidth > 1100) {
           if (scrolly > 50) {
             headerEl.classList.add("scrolled");
           } else {
@@ -610,16 +457,9 @@ const categorizedGallery = [
         }
       });
 
-      // Hide preloader when everything is loaded
       window.addEventListener("load", () => {
-        const preloader = document.getElementById("preloader");
-        if (preloader) {
-          preloader.classList.add("fade-out");
-          setTimeout(() => preloader.remove(), 600); // Remove from DOM after fade
-        }
-
         // Ensure header updates correctly on load if we scrolled down and refreshed
-        if (window.scrollY > 50 && window.innerWidth > 860) {
+        if (window.scrollY > 50 && window.innerWidth > 1100) {
           headerEl.classList.add("scrolled");
         }
       });

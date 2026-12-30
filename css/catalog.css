@@ -1,0 +1,26 @@
+html { scroll-padding-top: 6rem; }
+.catalog-grid .product-card { display: flex; flex-direction: column; }
+.catalog-grid .product-content { flex: 1; display: flex; flex-direction: column; }
+.catalog-grid .product-meta { margin-top: auto; }
+.catalog-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; color: var(--muted); }
+.quote-add, #quoteList button, #quoteDialog form button {
+  border: 0; background: transparent; font: inherit; font-weight: 600;
+  color: var(--primary-dark); cursor: pointer; padding: .75rem .4rem;
+}
+.quote-add { margin-top: .5rem; border-radius: 12px; }
+.quote-add:hover, .quote-add[aria-pressed=true] { background: #edf5e9; }
+#quoteOpen[hidden] { display: none; }
+#quoteOpen { position: fixed; bottom: 1rem; left: 1rem; z-index: 990; padding: .85rem 1rem; }
+#quoteDialog { margin: auto; width: min(94vw, 34rem); padding: clamp(1rem, 4vw, 2rem); border-radius: 20px; border: none; color: var(--dark); }
+#quoteDialog::backdrop { background: rgb(13 39 21 / 60%); }
+#quoteDialog form, #quoteList li, #quoteList label { display:flex; justify-content:space-between; align-items:center; gap:.6rem; }
+#quoteList { margin:1rem 0; }
+#quoteList li { border-top: 1px solid #dae6d6; padding:.65rem 0; }
+#quoteList label { flex:1; min-width:0; overflow-wrap:anywhere; }
+#quoteList input { width:4.5rem; flex:none; border:1px solid #a8bca4; padding:.5rem; border-radius:8px; font:inherit; }
+#quoteList button { color:#944128; }
+#quoteSend { width:100%; text-align:center; }
+@media (prefers-reduced-motion: reduce) {
+  html, .carousel-track { scroll-behavior: auto; }
+  [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

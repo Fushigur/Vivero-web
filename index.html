@@ -3,39 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vivero "Elizabeht Flores" | Vivero y Diseño de Jardin</title>
+    <title>Vivero Elizabeht Flores | Plantas y jardinería en Playa del Carmen</title>
+    <meta name="description" content="Encuentra plantas de interior, ornamentales y frutales en Playa del Carmen. Consulta el catálogo y solicita una cotización de diseño o mantenimiento de jardines.">
     <!-- Favicon sin imagen, usando un emoji como SVG directo -->
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍃</text></svg>"
     />
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap"
-      rel="stylesheet"
-    />
+
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      href="./assets/vendor/fontawesome-free/css/all.min.css"
     />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="./assets/vendor/aos/dist/aos.css" />
 
     <link rel="stylesheet" href="./css/styles.css" />
 
+    <link rel="stylesheet" href="./css/catalog.css" />
     <!-- Bloque de codigo para google -->
     <meta
       name="google-site-verification"
       content="ROTJ629P1nm3HGKE8io6_89WBosY_3E4zKJdq55ZODc"
     />
+    <link rel="stylesheet" href="./css/responsive.css" media="screen">
+    <link rel="stylesheet" href="./css/celebration.css">
+    <link rel="stylesheet" href="./css/sections.css">
   </head>
   <body>
-    <!-- Preloader -->
-    <div id="preloader">
-      <div class="spinner">
-        <i class="fas fa-leaf"></i>
-      </div>
-    </div>
-
     <a
       href="https://wa.me/529842342665?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20sus%20plantas%20y%20servicios"
       class="btn-whatsapp"
@@ -52,13 +47,14 @@
     <header>
       <div class="container header-inner">
         <a href="#inicio" class="logo">
-          <div class="logo-icon">
-            <i class="fas fa-leaf"></i>
-          </div>
-          <span>Vivero "Elizabeht Flores"</span>
+          <svg aria-hidden="true" width="46" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+            <path d="M28 50C7 50 4 32 3 22c15 2 23 11 25 28Zm0 0c21 0 24-18 25-28-15 2-23 11-25 28ZM20 28c-1-9 2-17 8-25 6 8 9 16 8 25M28 17v33M11 31l17 19 17-19"/>
+          </svg>
+          <span><small>Vivero</small>Elizabeht Flores</span>
         </a>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+        <a class="mobile-chat" aria-label="Consultar por WhatsApp" href="https://wa.me/529842342665" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+        <button class="menu-btn" id="menuBtn" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -72,69 +68,62 @@
           <a href="#galeria">Galería</a>
           <a href="#contacto">Contacto</a>
           <div class="nav-cta">
-            <a href="#contacto" class="btn-main">Solicitar cotización</a>
+            <a href="#contacto" class="btn-main">Solicitar cotización <i class="fas fa-arrow-right"></i></a>
           </div>
         </nav>
       </div>
     </header>
 
-    <section class="hero" id="inicio">
-      <img
-        src="./assets/images/IMG_20250820_103934_4.jpg"
-        class="hero-bg"
-        alt="Vivero de Elizabeht Flores"
-      />
+    <button type="button" class="welcome" aria-label="Omitir animación de bienvenida">
+      <span class="welcome-skip">Omitir <i class="fas fa-forward" aria-hidden="true"></i></span>
+    </button>
+    <script>
+      // Antes del primer pintado. Sin JavaScript se ve la portada directamente.
+      const welcome = document.querySelector(".welcome");
+      if ((!location.hash || location.hash === "#inicio") &&
+          matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const brand = document.createElement("span");
+        brand.className = "logo";
+        const emblem = document.querySelector("header .logo");
+        brand.append(...Array.from(emblem.children, el => el.cloneNode(true)));
+        welcome.prepend(brand);
+        document.documentElement.classList.add("entering");
 
-      <div class="container">
-        <div class="hero-content" data-aos="fade-up">
-          <div class="hero-badge">
-            <i class="fas fa-seedling"></i>
-            <span>Vivero y jardinería sustentable</span>
-          </div>
+        const events = new AbortController();
+        const options = { signal: events.signal };
+        function finishWelcome() {
+          events.abort();
+          document.documentElement.classList.remove("entering");
+          welcome.remove();
+        }
+        welcome.addEventListener("click", finishWelcome, options);
+        window.addEventListener("keydown", finishWelcome, options);
+        window.addEventListener("scroll", finishWelcome, options);
+        window.addEventListener("pagehide", finishWelcome, options);
+        setTimeout(finishWelcome, 3200);
+      } else {
+        welcome.remove();
+      }
+    </script>
 
-          <h1>Haz que tu espacio florezca con vida, color y armonía</h1>
-          <p>
-            En Vivero "Elizabeht Flores" te ayudamos a transformar jardines,
-            terrazas, hogares, hoteles y negocios con plantas, asesoría, diseño
-            verde y soluciones sustentables en Playa del Carmen.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#catalogo" class="btn-main">
-              <i class="fas fa-spa"></i>
-              Ver catálogo
-            </a>
-            <a href="#contacto" class="btn-outline">
-              <i class="fas fa-calendar-check"></i>
-              Agendar asesoría
-            </a>
-          </div>
-
-          <div class="hero-cards">
-            <div class="hero-card">
-              <strong>Plantas de calidad</strong>
-              <span>Ornamentales, frutales, suculentas y más.</span>
-            </div>
-            <div class="hero-card">
-              <strong>Asesoría real</strong>
-              <span>Te orientamos según sol, espacio y mantenimiento.</span>
-            </div>
-            <div class="hero-card">
-              <strong>Entrega local</strong>
-              <span>Llevamos tus plantas hasta tu casa o negocio.</span>
-            </div>
-          </div>
+    <section class="celebration" id="inicio" aria-labelledby="newYear">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="./assets/webp/celebracion-2027-movil.webp">
+        <img class="night" src="./assets/webp/celebracion-2027.webp" fetchpriority="high" alt="">
+      </picture>
+      <div class="sparks" aria-hidden="true"></div>
+      <div class="greeting">
+        <div class="place">Playa del Carmen, México</div>
+        <h1 id="newYear">Feliz Año Nuevo <span class="year">2027</span></h1>
+        <p>Que este año florezca todo lo que siembres.</p>
+        <div class="hero-actions">
+          <a class="btn-main" href="#catalogo"><i class="fas fa-leaf"></i> Explorar catálogo</a>
+          <a class="service-link" href="#servicios">Nuestros servicios <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-
-      <!-- Indicador de scroll animado -->
-      <a href="#nosotros" class="scroll-indicator">
-        <div class="mouse">
-          <div class="wheel"></div>
-        </div>
-      </a>
+      <a class="discover" href="#informacion" aria-label="Descubrir el vivero"><i class="fas fa-chevron-down"></i></a>
     </section>
-    <section class="quick-info" id="nosotros">
+    <section class="quick-info" id="informacion">
       <div class="container">
         <div class="quick-info-grid" data-aos="fade-up">
           <a
@@ -198,63 +187,23 @@
     <section class="section" id="nosotros">
       <div class="container">
         <div class="about-grid">
-          <div class="about-images" data-aos="fade-right">
-            <img
-              loading="lazy"
-              src="./assets/images/IMG_20260308_135149_129.jpg"
-              alt="Vivero con plantas"
-            />
-            <img
-              loading="lazy"
-              src="./assets/images/IMG_20250820_105309_338.jpg"
-              alt="Plantas hermosas"
-            />
-            <img
-              loading="lazy"
-              src="./assets/images/IMG_20250820_105323_895.jpg"
-              alt="Jardín decorativo"
-            />
+          <div class="about-images" data-aos="fade-up">
+            <img loading="lazy" src="./assets/webp/Vivero Ejido Photos/Nuevas fotos/Camino central de vivero.jpg.webp" alt="Pasillo entre las plantas de nuestro vivero en Playa del Carmen">
+            <img loading="lazy" src="./assets/webp/assets/images/IMG_20250820_105309_338.jpg.webp" alt="Maceta colgante con flores blancas y rosadas">
           </div>
 
-          <div class="about-content" data-aos="fade-left">
+          <div class="about-content" data-aos="fade-up">
             <div class="tag">Sobre nosotros</div>
-            <h3>
-              Más que vender plantas, creamos espacios que transmiten bienestar
-            </h3>
-            <p>
-              Vivero "Elizabeht Flores" es un vivero enfocado en brindar
-              soluciones verdes para hogares, desarrollos residenciales, hoteles
-              y espacios comerciales. Trabajamos con una visión estética,
-              funcional y sustentable.
-            </p>
-            <p>
-              Te ayudamos a elegir especies adecuadas, mejorar tus áreas verdes
-              y mantener tus plantas sanas con acompañamiento personalizado.
-            </p>
-
+            <h2>Un vivero en el corazón de <em>Playa del Carmen</em></h2>
+            <p>En Vivero Elizabeht Flores te ayudamos a elegir plantas para el clima del Caribe. Cuéntanos cuántas horas de sol recibe tu espacio y cuánto tiempo tienes para cuidarlo.</p>
+            <p>Desde una maceta para tu terraza hasta el jardín de un hotel, te acompañamos desde la siembra hasta la poda.</p>
             <ul class="about-list">
-              <li>
-                <i class="fas fa-check-circle"></i> Plantas adaptadas al clima
-                de la región
-              </li>
-              <li>
-                <i class="fas fa-check-circle"></i> Atención personalizada y
-                seguimiento
-              </li>
-              <li>
-                <i class="fas fa-check-circle"></i> Opciones para interiores y
-                exteriores
-              </li>
-              <li>
-                <i class="fas fa-check-circle"></i> Soluciones para casas,
-                hoteles y negocios
-              </li>
+              <li><i class="fas fa-sun"></i>Plantas de sol y sombra</li>
+              <li><i class="fas fa-seedling"></i>Asesoría personalizada</li>
+              <li><i class="fas fa-house"></i>Hogares y negocios</li>
+              <li><i class="fas fa-truck"></i>Entregas locales</li>
             </ul>
-
-            <a href="#contacto" class="btn-main">
-              <i class="fas fa-leaf"></i>
-              Quiero asesoría
-            </a>
+            <a href="#contacto" class="btn-main" data-service="Asesoría general">Quiero asesoría <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -264,48 +213,53 @@
       <div class="container">
         <div class="section-header">
           <div class="tag">Servicios</div>
-          <h2>Todo lo que tu espacio verde necesita</h2>
-          <p>
-            Desde la selección de plantas hasta el diseño y mantenimiento, te
-            acompañamos para que tu jardín o área verde luzca increíble.
-          </p>
+          <h2>Del vivero a <em>tu jardín</em></h2>
+          <p>Elige un servicio para consultar disponibilidad o pedir una cotización.</p>
         </div>
 
         <div class="services-grid">
           <article class="service-card" data-aos="fade-up">
+            <div class="service-photo"><img loading="lazy" alt="" src="./assets/webp/Vivero Ejido Photos/Nuevas fotos/Monstera adansonii o mascara de mono.jpg.webp"></div>
             <div class="icon"><i class="fas fa-seedling"></i></div>
             <h3>Venta de plantas</h3>
             <p>
               Plantas ornamentales, frutales, aromáticas, cactus, suculentas y
               especies para interiores o exteriores.
             </p>
+            <a href="#catalogo">Ver plantas <i class="fas fa-arrow-right"></i></a>
           </article>
 
           <article class="service-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-photo"><img loading="lazy" alt="" src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 7.jpeg.webp"></div>
             <div class="icon"><i class="fas fa-pencil-ruler"></i></div>
             <h3>Diseño de jardines</h3>
             <p>
               Propuestas visuales y funcionales para casas, terrazas, hoteles,
               condominios y negocios.
             </p>
+            <a href="#contacto" data-service="Diseño de jardín">Cotizar servicio <i class="fas fa-arrow-right"></i></a>
           </article>
 
           <article class="service-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-photo"><img loading="lazy" alt="" src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 3.jpeg.webp"></div>
             <div class="icon"><i class="fas fa-droplet"></i></div>
             <h3>Sistemas de riego</h3>
             <p>
               Implementación y recomendaciones para mantener tus plantas sanas
               con un uso eficiente del agua.
             </p>
+            <a href="#contacto" data-service="Sistema de riego">Cotizar servicio <i class="fas fa-arrow-right"></i></a>
           </article>
 
           <article class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-photo"><img loading="lazy" alt="" src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Mantenimientos reales 1.jpeg.webp"></div>
             <div class="icon"><i class="fas fa-scissors"></i></div>
             <h3>Mantenimiento</h3>
             <p>
               Poda, limpieza, nutrición y seguimiento para conservar tus áreas
               verdes en excelente estado.
             </p>
+            <a href="#contacto" data-service="Mantenimiento">Cotizar servicio <i class="fas fa-arrow-right"></i></a>
           </article>
         </div>
       </div>
@@ -315,18 +269,15 @@
       <div class="container">
         <div class="section-header">
           <div class="tag">Catálogo destacado</div>
-          <h2>Explora algunas de nuestras opciones</h2>
-          <p>
-            Usa el buscador o los filtros para visualizar distintos tipos de plantas. 
-            ¡O realiza nuestro test interactivo para encontrar tu planta ideal en segundos!
-          </p>
+          <h2>Encuentra tu <em>próxima planta</em></h2>
+          <p>Busca por nombre o descubre qué plantas se adaptan a la luz de tu espacio.</p>
         </div>
 
         <!-- Barra de búsqueda y Quiz CTA -->
         <div class="catalog-controls" data-aos="fade-up">
           <div class="search-bar-container">
             <i class="fas fa-search search-icon"></i>
-            <input type="text" id="catalogSearchInput" placeholder="Buscar por nombre, tipo..." />
+            <input type="text" id="catalogSearchInput" aria-label="Buscar plantas" placeholder="Buscar por nombre, tipo..." />
             <button id="clearSearchBtn" class="clear-search-btn" aria-label="Limpiar búsqueda" style="display: none;">
               <i class="fas fa-times"></i>
             </button>
@@ -342,6 +293,13 @@
           <!-- Los botones dinámicos se inyectarán aquí -->
         </div>
 
+        <div class="catalog-status" role="status" id="catalogStatus"></div>
+        <button class="btn-main" id="quoteOpen" hidden></button>
+        <dialog id="quoteDialog" aria-labelledby="quoteTitle">
+          <form method="dialog"><h2 id="quoteTitle">Mi cotización</h2><button>Cerrar</button></form>
+          <ul id="quoteList"></ul>
+          <a id="quoteSend" class="btn-main" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        </dialog>
         <div class="catalog-grid" id="catalogGrid">
           <!-- Spinner de carga inicial -->
           <div class="spinner-container" id="loadingCatalog" style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 0;">
@@ -470,21 +428,19 @@
       <div class="container">
         <div class="section-header">
           <div class="tag">Galería de Proyectos</div>
-          <h2>Proyectos y espacios que hemos transformado</h2>
-          <p>
-            Da clic en cualquier imagen para verla en pantalla completa. Conoce nuestros trabajos reales de diseño de jardines, paisajismo y mantenimiento en Playa del Carmen y la Riviera Maya.
-          </p>
+          <h2>Jardines de la <em>Riviera Maya</em></h2>
+          <p>Explora nuestros proyectos de paisajismo y mantenimiento. Selecciona una foto para ampliarla.</p>
         </div>
 
         <div class="gallery-grid">
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 1.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 1.jpeg.webp"
             data-aos="zoom-in"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 1.jpeg"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 1.jpeg.webp"
               alt="Diseño de Jardín y Rocallas Decorativas"
             />
             <div class="gallery-overlay">
@@ -494,13 +450,13 @@
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 2.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 2.jpeg.webp"
             data-aos="zoom-in"
             data-aos-delay="100"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 2.jpeg"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 2.jpeg.webp"
               alt="Paisajismo Tropical y Palmas"
             />
             <div class="gallery-overlay">
@@ -510,44 +466,44 @@
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 3.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 3.jpeg.webp"
             data-aos="zoom-in"
             data-aos-delay="200"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 3.jpeg"
-              alt="Renovación de Terrazas y Senderos Verdes"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 3.jpeg.webp"
+              alt="Césped bajo un árbol en un jardín residencial"
             />
             <div class="gallery-overlay">
-              <h4>Senderos & Jardineras</h4>
+              <h4>Césped y sombra</h4>
             </div>
           </div>
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 4.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 4.jpeg.webp"
             data-aos="zoom-in"
             data-aos-delay="300"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 4.jpeg"
-              alt="Jardinería Moderna de Fachadas Exteriores"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 4.jpeg.webp"
+              alt="Sendero de grava entre plantas tropicales"
             />
             <div class="gallery-overlay">
-              <h4>Jardinería de Fachadas</h4>
+              <h4>Senderos de grava</h4>
             </div>
           </div>
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 5.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 5.jpeg.webp"
             data-aos="zoom-in"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 5.jpeg"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 5.jpeg.webp"
               alt="Siembra e Instalación de Pasto y Áreas Verdes"
             />
             <div class="gallery-overlay">
@@ -557,13 +513,13 @@
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 6.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 6.jpeg.webp"
             data-aos="zoom-in"
             data-aos-delay="100"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 6.jpeg"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 6.jpeg.webp"
               alt="Jardines Residenciales y Patios Familiares"
             />
             <div class="gallery-overlay">
@@ -573,13 +529,13 @@
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 7.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 7.jpeg.webp"
             data-aos="zoom-in"
             data-aos-delay="200"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 7.jpeg"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Diseño de trabajos reales 7.jpeg.webp"
               alt="Selección y Combinación de Plantas Ornamentales"
             />
             <div class="gallery-overlay">
@@ -589,13 +545,13 @@
 
           <div
             class="gallery-item"
-            data-image="./Vivero Ejido Photos/Trabajos de gardineria/Mantenimientos reales 1.jpeg"
+            data-image="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Mantenimientos reales 1.jpeg.webp"
             data-aos="zoom-in"
             data-aos-delay="300"
           >
             <img
               loading="lazy"
-              src="./Vivero Ejido Photos/Trabajos de gardineria/Mantenimientos reales 1.jpeg"
+              src="./assets/webp/Vivero Ejido Photos/Trabajos de gardineria/Mantenimientos reales 1.jpeg.webp"
               alt="Mantenimiento y Poda Profesional de Jardines"
             />
             <div class="gallery-overlay">
@@ -609,27 +565,14 @@
     <section class="section" id="faq">
       <div class="container">
         <div class="faq-grid">
-          <div data-aos="fade-right">
+          <div data-aos="fade-up">
             <div class="tag">Preguntas frecuentes</div>
-            <h2
-              style="
-                font-family: &quot;Playfair Display&quot;, serif;
-                font-size: clamp(2rem, 4vw, 3rem);
-                line-height: 1.15;
-                margin-bottom: 1rem;
-                color: var(--dark);
-              "
-            >
-              Resolvemos dudas antes de que nos escribas
-            </h2>
-            <p style="color: var(--muted)">
-              Una sección como esta mejora mucho la experiencia del usuario
-              porque aclara información importante sin necesidad de salir de la
-              página.
-            </p>
+            <h2>Antes de <em>tu visita</em></h2>
+            <p>¿Tienes una duda sobre tu jardín? Envíanos una foto por WhatsApp y cuéntanos qué quieres cambiar.</p>
+            <a class="ask" href="https://wa.me/529842342665" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Consultar por WhatsApp</a>
           </div>
 
-          <div class="faq-list" data-aos="fade-left">
+          <div class="faq-list" data-aos="fade-up">
             <div class="faq-item active">
               <button class="faq-question">
                 ¿Venden plantas para interior y exterior?
@@ -690,7 +633,7 @@
       <div class="container">
         <div class="section-header" data-aos="fade-up">
           <div class="tag">Nuestras Instalaciones</div>
-          <h2>Conoce el Vivero al Detalle</h2>
+          <h2>Un paseo <em>por el vivero</em></h2>
           <p>
             Desliza horizontalmente para ver todas las fotos y toca cualquiera
             para abrirla en pantalla completa.
@@ -705,7 +648,7 @@
       <div class="container">
         <div class="section-header">
           <div class="tag">Contacto</div>
-          <h2>¿Listo para darle vida a tu espacio?</h2>
+          <h2>Hablemos de <em>tu proyecto</em></h2>
           <p>
             Escríbenos y cuéntanos qué necesitas. Puedes pedir plantas,
             mantenimiento, diseño de jardín, accesorios o asesoría para tu
@@ -714,9 +657,9 @@
         </div>
 
         <div class="contact-wrapper">
-          <div class="contact-panel" data-aos="fade-right">
+          <div class="contact-panel" data-aos="fade-up">
             <h3>Solicita información</h3>
-            <p>Déjanos tus datos y te responderemos lo antes posible.</p>
+            <p>Completa tus datos para preparar tu mensaje de WhatsApp.</p>
 
             <div class="contact-info-grid">
               <div class="contact-info-card">
@@ -817,7 +760,7 @@
             </form>
           </div>
 
-          <div class="map-panel" data-aos="fade-left">
+          <div class="map-panel" data-aos="fade-up">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1861.944208006818!2d-87.091781!3d20.6268454!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4e43f1f3645ef9%3A0x91ddd2e7632861a0!2sVivero%20Dise%C3%B1o%20de%20Jard%C3%ADn%20%22Elizabeht%20Flores%22!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx"
               allowfullscreen=""
@@ -976,9 +919,10 @@
 
     <div id="toastContainer" class="toast-container"></div>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="./assets/vendor/aos/dist/aos.js"></script>
 
-    <script src="./js/app.js" defer></script>
+    <script type="module" src="./js/celebration.js"></script>
+    <script src="./js/app.js" type="module"></script>
     <script type="module" src="./js/fetch-catalog.js"></script>
   </body>
 </html>

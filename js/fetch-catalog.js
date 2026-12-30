@@ -1,10 +1,21 @@
-import { db } from "./firebase-config.js";
-import {
-  collection,
-  getDocs,
-  orderBy,
-  query,
-} from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
+import { createQuote } from "./quote.js";
+import { escapeHtml, photo } from "./media.js";
+import { defaultLocalProducts } from "./plants.js";
+
+async function readCatalog() {
+  const { local, db, collection, getDocs, orderBy, query } = await import("./backend.js");
+  async function rows(name, order) {
+    const snapshot = await getDocs(query(collection(db, name), order));
+    const result = [];
+    snapshot.forEach(doc => result.push({ ...doc.data(), id: doc.id }));
+    return result;
+  }
+  const [products, categories] = await Promise.all([
+    rows("products", orderBy("createdAt", "desc")),
+    rows("categories", orderBy("name", "asc")).catch(() => []),
+  ]);
+  return { local, products, categories };
+}
 
 document.addEventListener("DOMContentLoaded", async () => {
   const catalogGrid = document.getElementById("catalogGrid");
@@ -16,171 +27,28 @@ document.addEventListener("DOMContentLoaded", async () => {
   let activeSearchQuery = "";
   let currentPageLimit = 8;
 
-  const defaultLocalProducts = [
-    {
-      id: "prod-ficus-lyrata",
-      name: "Ficus Lyrata (Hoja de Violín)",
-      category: "sombra",
-      badge: "⭐ Tendencia",
-      description: "Espectacular árbol de interior con hojas grandes y elegantes en forma de violín. El toque de lujo para tu hogar u oficina.",
-      imageUrl: "./Vivero Ejido Photos/Nuevas fotos/Ficus lyrata hoja de violin.jpg"
-    },
-    {
-      id: "prod-zamioculca",
-      name: "Zamioculca (Planta ZZ)",
-      category: "sombra",
-      badge: "🛡️ Ultra Resistente",
-      description: "Una de las plantas más resistentes del mundo. Follaje verde lustroso que purifica el aire y requiere riego mínimo.",
-      imageUrl: "./Vivero Ejido Photos/Nuevas fotos/Zamioculca o planta ZZ.jpg"
-    },
-    {
-      id: "prod-monstera",
-      name: "Monstera Deliciosa en Maceta",
-      category: "sombra",
-      badge: "⭐ Más Vendida",
-      description: "La reina del diseño interior. Hojas fenestradas de gran porte, ideal para salas, terrazas techadas y oficinas.",
-      imageUrl: "./Vivero Ejido Photos/Monstera en maceta.jpeg"
-    },
-    {
-      id: "prod-princess",
-      name: "Filodendro Pink Princess",
-      category: "sombra",
-      badge: "🌿 Colección",
-      description: "Exclusivo follaje con tonalidades y variegación rosada. Perfecta para amantes de las plantas exóticas de interior.",
-      imageUrl: "./Vivero Ejido Photos/Filodendeo princess.jpeg"
-    },
-    {
-      id: "prod-bonsai-bugambilia",
-      name: "Bonsái de Bugambilia Floral",
-      category: "florales",
-      badge: "🌸 Floración Abundante",
-      description: "Árbol bonsái estilizado con floración espectacular. Excelente para entradas soleadas, balcones y jardines.",
-      imageUrl: "./Vivero Ejido Photos/Bonsai de Bugambilias.jpeg"
-    },
-    {
-      id: "prod-areca",
-      name: "Palma Areca Tropical",
-      category: "ornamental",
-      badge: "🌴 Aire Tropical",
-      description: "Aporta frescura, volumen y sombra suave. Ideal para jardines residenciales, albercas y macetones exteriores.",
-      imageUrl: "./Vivero Ejido Photos/Palma areca.jpeg"
-    },
-    {
-      id: "prod-adenium",
-      name: "Flor del Desierto (Adenium)",
-      category: "florales",
-      badge: "☀️ Sol Directo",
-      description: "Cáudex escultural y flores de color intenso. Súper resistente a sequías y de mantenimiento muy sencillo.",
-      imageUrl: "./Vivero Ejido Photos/Ademius o flor del desierto.jpeg"
-    },
-    {
-      id: "prod-citrico",
-      name: "Árbol de Limón con Fruto",
-      category: "huerto",
-      badge: "🍋 Frutal Listo",
-      description: "Árbol cítrico en desarrollo con fruto. Listo para plantar en jardín o macetón grande y cosechar en casa.",
-      imageUrl: "./Vivero Ejido Photos/Variedad de citricos 1.jpeg"
-    },
-    {
-      id: "prod-elecho-boston",
-      name: "Helecho Boston Elegante",
-      category: "sombra",
-      badge: "💧 Humedad y Sombra",
-      description: "Frondas colgantes frondosas y verdes. Purifica el ambiente y decora pasillos, terrazas y espacios frescos.",
-      imageUrl: "./Vivero Ejido Photos/Elecho boston.jpeg"
-    },
-    {
-      id: "prod-caladium",
-      name: "Caladium Bicolor",
-      category: "ornamental",
-      badge: "🎨 Hojas Vivas",
-      description: "Contrastes de color impresionantes en sus hojas acorazonadas. Ilumina cualquier jardín o espacio con luz filtrada.",
-      imageUrl: "./Vivero Ejido Photos/Caladium.jpeg"
-    },
-    {
-      id: "prod-pata-elefante",
-      name: "Pata de Elefante (Beaucarnea)",
-      category: "sombra",
-      badge: "🌱 Fácil Cuidado",
-      description: "Planta longeva y resistente con base abultada que almacena agua. Tolera olvidos de riego y viste cualquier rincón.",
-      imageUrl: "./Vivero Ejido Photos/Despeinada pata de elefante.jpeg"
-    },
-    {
-      id: "prod-sansevieria",
-      name: "Lengua de Vaca Variegada",
-      category: "sombra",
-      badge: "🛡️ Indestructible",
-      description: "Purificadora de aire por excelencia recomendada por la NASA. Muy resistente, elegante y de riego mínimo.",
-      imageUrl: "./Vivero Ejido Photos/Lengua de vaca variegada.jpeg"
-    },
-    {
-      id: "prod-sika",
-      name: "Cica Reina Imperial (Cycas)",
-      category: "ornamental",
-      badge: "👑 Majestuosa",
-      description: "Cícada clásica para paisajismo de lujo en casas, hoteles y desarrollos residenciales en el Caribe.",
-      imageUrl: "./Vivero Ejido Photos/Sika reina.jpeg"
-    },
-    {
-      id: "prod-suculentas",
-      name: "Colección de Suculentas Variadas",
-      category: "ornamental",
-      badge: "🪴 Mínimo Riego",
-      description: "Arreglos y macetas con variedad de suculentas aclimatadas. Diseños modernos ideales para escritorios o terrazas.",
-      imageUrl: "./Vivero Ejido Photos/Variedad de suculentas.jpeg"
-    }
-  ];
-
-  // Cargar Catálogo desde Firebase Firestore con fallback enriquecido
-  const uniqueCategories = new Set();
+  let catalog;
+  let timer;
   try {
-    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-    const snapshot = await getDocs(q);
-
-    snapshot.forEach((doc) => {
-      const data = doc.data();
-      const product = {
-        id: doc.id,
-        name: data.name || "",
-        category: data.category || "otro",
-        badge: data.badge || "",
-        description: data.description || "",
-        imageUrl: data.imageUrl || ""
-      };
-      
-      allProducts.push(product);
-      
-      if (product.category) {
-        uniqueCategories.add(product.category);
-      }
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Tiempo de espera agotado")), 7000);
     });
-  } catch (err) {
-    console.warn("No se pudo cargar el catálogo de Firebase, usando catálogo local de Vivero Ejido:", err);
+    catalog = await Promise.race([readCatalog(), timeout]);
+  } catch (error) {
+    console.warn("Catálogo de respaldo activo", error);
+    catalog = { products: [], categories: [] };
+  } finally {
+    clearTimeout(timer);
   }
-
-  // Si no hay productos en Firebase, usamos los productos de Vivero Ejido Photos
-  if (allProducts.length === 0) {
-    allProducts = [...defaultLocalProducts];
-    allProducts.forEach(p => uniqueCategories.add(p.category));
-  }
-
-  // Inicializar Renderizado Paginado
-  filterAndRenderProducts();
-
-  // Cargar Categorías oficiales desde Firebase
-  let categoriesList = [];
-  try {
-    const catQ = query(collection(db, "categories"), orderBy("name", "asc"));
-    const catSnapshot = await getDocs(catQ);
-    catSnapshot.forEach(docSnap => {
-      categoriesList.push({
-        id: docSnap.id,
-        name: docSnap.data().name
-      });
-    });
-  } catch (catErr) {
-    console.warn("No se pudo cargar la colección oficial de categorías, se usará fallback:", catErr);
-  }
+  const fallback = !catalog.local && !catalog.products.length;
+  allProducts = (fallback ? defaultLocalProducts : catalog.products).map(data => ({
+    id: data.id, name: data.name || "", category: data.category || "otro",
+    badge: data.badge || "", description: data.description || "", imageUrl: photo(data.imageUrl),
+  }));
+  const quote = createQuote(allProducts);
+  const normalize = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const uniqueCategories = new Set(allProducts.map(p => p.category));
+  const categoriesList = fallback ? [] : catalog.categories;
 
   // Fallback de nombres amigables para categorías
   const categoryFriendlyNames = {
@@ -200,6 +68,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     categoriesList.sort((a, b) => a.name.localeCompare(b.name));
   }
+
+  const categoryLabels = new Map(categoriesList.map(({ id, name }) => [id, name]));
+  filterAndRenderProducts();
 
     // Lógica de botones dinámicos de categorías
     const filterContainer = document.getElementById("filterButtonsContainer");
@@ -231,25 +102,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     catalogGrid.innerHTML = "";
 
     // Filtrar por categoría activa Y término de búsqueda
+    const term = normalize(activeSearchQuery);
     const filtered = allProducts.filter(product => {
-      const matchesCategory = activeCategory === "all" || product.category === activeCategory;
-      
-      const searchLower = activeSearchQuery.toLowerCase().trim();
-      const nameLower = product.name.toLowerCase();
-      const descLower = product.description.toLowerCase();
-      const catLower = product.category.toLowerCase();
-      
-      const matchesSearch = !searchLower || 
-        nameLower.includes(searchLower) || 
-        descLower.includes(searchLower) ||
-        catLower.includes(searchLower);
-        
-      return matchesCategory && matchesSearch;
+      if (activeCategory !== "all" && product.category !== activeCategory) return false;
+      return [product.name, product.description, product.category, categoryLabels.get(product.category) || ""].some(value => normalize(value).includes(term));
     });
 
     // Paginación
     const visibleProducts = filtered.slice(0, currentPageLimit);
 
+    document.querySelector("#catalogStatus").textContent = (fallback ? "Catálogo de referencia · " : "") + "Mostrando " + visibleProducts.length + " de " + filtered.length + " plantas";
     if (filtered.length === 0) {
       catalogGrid.innerHTML = `
         <div class="no-results" style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--muted);">
@@ -266,17 +128,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       article.className = "product-card firebase-card product-card-fade-in";
       article.dataset.category = data.category;
       
-      const waMessage = `¡Hola! Me interesa la planta "${data.name}". Puedes ver su foto aquí: ${data.imageUrl}`;
+      const waMessage = `¡Hola! Me interesa la planta "${data.name}".`;
       const waUrl = `https://wa.me/529842342665?text=${encodeURIComponent(waMessage)}`;
 
       article.innerHTML = `
         <div class="product-image">
-          <img loading="lazy" src="${data.imageUrl}" alt="${data.name}" style="cursor: zoom-in;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%232f6f1f\'><rect width=\'100\' height=\'100\' fill=\'%23f4faf0\'/><path d=\'M50 25c-8.3 0-15 6.7-15 15 0 5 2.5 9.5 6.3 12.2l-3.3 22.8h24l-3.3-22.8c3.8-2.7 6.3-7.2 6.3-12.2 0-8.3-6.7-15-15-15zm0 5c5.5 0 10 4.5 10 10 0 3.7-2 6.8-5 8.7V38c0-1.7-1.3-3-3-3s-3 1.3-3 3v10.7c-3-1.9-5-5-5-8.7 0-5.5 4.5-10 10-10zm-6 40l1.8-12h8.4l1.8 12H44z\' fill=\'%232f6f1f\'/></svg>';" />
-          ${data.badge ? `<span class="product-badge">${data.badge}</span>` : ""}
+          <img loading="lazy" src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.name)}" style="cursor: zoom-in;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%232f6f1f\'><rect width=\'100\' height=\'100\' fill=\'%23f4faf0\'/><path d=\'M50 25c-8.3 0-15 6.7-15 15 0 5 2.5 9.5 6.3 12.2l-3.3 22.8h24l-3.3-22.8c3.8-2.7 6.3-7.2 6.3-12.2 0-8.3-6.7-15-15-15zm0 5c5.5 0 10 4.5 10 10 0 3.7-2 6.8-5 8.7V38c0-1.7-1.3-3-3-3s-3 1.3-3 3v10.7c-3-1.9-5-5-5-8.7 0-5.5 4.5-10 10-10zm-6 40l1.8-12h8.4l1.8 12H44z\' fill=\'%232f6f1f\'/></svg>';" />
+          ${data.badge ? `<span class="product-badge">${escapeHtml(data.badge)}</span>` : ""}
         </div>
         <div class="product-content">
-          <h3>${data.name}</h3>
-          <p>${data.description}</p>
+          <h3>${escapeHtml(data.name)}</h3>
+          <p>${escapeHtml(data.description)}</p>
           <div class="product-meta" style="justify-content: center;">
             <a href="${waUrl}" target="_blank" class="btn-main" style="padding: 0.8rem 1rem; width: 100%; text-align: center;">
               <i class="fab fa-whatsapp" style="margin-right: 5px;"></i> Pedir Planta
@@ -296,9 +158,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       });
 
+      const add = document.createElement("button");
+      add.className = "quote-add";
+      add.dataset.product = data.id;
+      add.onclick = () => quote.toggle(data);
+      article.querySelector(".product-content").append(add);
       catalogGrid.appendChild(article);
     });
 
+    quote.refresh();
     // Controlar visibilidad del botón Cargar Más
     const loadMoreContainer = document.getElementById("catalogLoadMoreContainer");
     if (loadMoreContainer) {
@@ -383,6 +251,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       document.body.style.overflow = ""; // Reactivar scroll fondo
     });
   }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && quizModal?.classList.contains("show")) {
+      btnCloseQuiz.click();
+      btnOpenQuiz.focus();
+    }
+  });
 
   // Cerrar Quiz al hacer clic fuera del contenido
   if (quizModal) {
@@ -536,17 +411,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       
       const matchBadge = idx === 0 ? "¡Match Perfecto! 💚" : "Excelente Opción ✨";
       
-      const waMessage = `¡Hola! Hice el test de plantas en su sitio web y obtuve como recomendación ideal la planta "${p.name}". ¿Tienen existencias disponibles? Foto: ${p.imageUrl}`;
+      const waMessage = `¡Hola! Hice el test de plantas en su sitio web y obtuve como recomendación ideal la planta "${p.name}". ¿Tienen existencias disponibles?`;
       const waUrl = `https://wa.me/529842342665?text=${encodeURIComponent(waMessage)}`;
 
       card.innerHTML = `
         <div class="quiz-result-badge">${matchBadge}</div>
         <div class="quiz-result-image">
-          <img src="${p.imageUrl}" alt="${p.name}" />
+          <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}" />
         </div>
         <div class="quiz-result-content">
-          <h4>${p.name}</h4>
-          <p>${p.description}</p>
+          <h4>${escapeHtml(p.name)}</h4>
+          <p>${escapeHtml(p.description)}</p>
           <a href="${waUrl}" target="_blank" class="btn-main" style="padding: 0.8rem 1rem; width: 100%; text-align: center; margin-top: auto;">
             <i class="fab fa-whatsapp" style="margin-right: 5px;"></i> Pedir Planta
           </a>

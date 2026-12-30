@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./assets/vendor/fontawesome-free/css/all.min.css">
 
   <style>
     :root {
@@ -480,6 +480,9 @@
       transition: all 0.2s;
     }
 
+    textarea.table-input { field-sizing: content; resize: vertical; vertical-align: middle; }
+    .item-subtitle textarea { width: calc(100% - 90px); color: #6B7280; }
+
     .table-input:hover {
       background: #F3F4F6;
       border-color: #E5E7EB;
@@ -775,6 +778,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./css/responsive.css" media="screen">
 </head>
 <body>
 
@@ -1093,19 +1097,19 @@
         tr.innerHTML = `
           <td class="col-num">${index + 1}</td>
           <td class="col-qty">
-            <input type="number" class="table-input center" value="${item.cant}" min="0" step="any" onchange="actualizarCantidad(${index}, this.value)">
+            <input type="number" aria-label="Cantidad" class="table-input center" value="${item.cant}" min="0" step="any" oninput="actualizarCantidad(${index}, this.value)">
           </td>
           <td class="col-desc">
             <div class="item-title">
-              <input type="text" class="table-input" value="${item.descripcion}" onchange="actualizarDescripcion(${index}, this.value)">
+              <textarea rows="2" aria-label="Descripción" class="table-input" oninput="actualizarDescripcion(${index}, this.value)"></textarea>
             </div>
             <div class="item-subtitle">
               <span class="${badgeClass}">${badgeText}</span>
-              <input type="text" class="table-input" style="font-size: 0.76rem; color: #6B7280; display: inline-block; width: calc(100% - 90px);" value="${item.nota || ''}" placeholder="Nota descriptiva..." onchange="actualizarNota(${index}, this.value)">
+              <textarea rows="2" aria-label="Nota" class="table-input" placeholder="Nota descriptiva..." oninput="actualizarNota(${index}, this.value)"></textarea>
             </div>
           </td>
           <td class="col-price">
-            <input type="number" class="table-input num" value="${item.precioUnitario}" min="0" step="any" onchange="actualizarPrecio(${index}, this.value)">
+            <input type="number" aria-label="Precio unitario" class="table-input num" value="${item.precioUnitario}" min="0" step="any" oninput="actualizarPrecio(${index}, this.value)">
           </td>
           <td class="col-total">${formatMoney(importe)}</td>
           <td class="col-action">
@@ -1114,6 +1118,8 @@
             </button>
           </td>
         `;
+        tr.querySelector(".item-title textarea").value = item.descripcion;
+        tr.querySelector(".item-subtitle textarea").value = item.nota || "";
         tbody.appendChild(tr);
       });
 
@@ -1121,14 +1127,20 @@
     }
 
     // Actualizaciones de campos
+    function actualizarImporte(index) {
+      const item = items[index];
+      document.querySelector("#itemsTable tbody").rows[index].querySelector(".col-total").textContent = formatMoney(item.cant * item.precioUnitario);
+      calcularTotales();
+    }
+
     function actualizarCantidad(index, val) {
       items[index].cant = parseFloat(val) || 0;
-      renderTable();
+      actualizarImporte(index);
     }
 
     function actualizarPrecio(index, val) {
       items[index].precioUnitario = parseFloat(val) || 0;
-      renderTable();
+      actualizarImporte(index);
     }
 
     function actualizarDescripcion(index, val) {

@@ -1,0 +1,170 @@
+/* Detalles botánicos compartidos por las secciones de la tienda */
+:root { --paper: #fbf8ef; --brass: #946522; --rule: #b99c6345; }
+.section { padding-block: clamp(4rem, 7vw, 7.5rem); }
+.section > .container, .quick-info > .container { width: min(91%, 1200px); }
+.section .tag {
+  display: flex; align-items: center; gap: .85rem; padding: 0; margin-bottom: 1rem;
+  font: 500 .75rem/1.4 Outfit, sans-serif; text-transform: uppercase;
+  letter-spacing: .21em; color: var(--brass);
+}
+.section-header .tag { justify-content: center; }
+.section .tag::before, .section-header .tag::after {
+  content: ""; width: 42px; height: 1px; background: currentColor; opacity: .7;
+}
+.section h2 em { font: italic 500 1.11em/1 Cormorant, serif; color: var(--brass); }
+.section-header p { max-width: 38rem; }
+.section-header { margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+.section :is(input, button, textarea, select) { font-family: inherit; }
+:is(#nosotros, #galeria, #contacto) {
+  position: relative; isolation: isolate; background: radial-gradient(ellipse at 30% 10%, #104535, #04271c 65%, #021c14);
+}
+:is(#nosotros, #galeria, #contacto)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("./palma.svg") right bottom / auto 88% no-repeat;
+  opacity: .12;
+}
+:is(#nosotros, #galeria, #contacto) :is(.section-header, .about-content) h2 { color: var(--cream); }
+:is(#nosotros, #galeria, #contacto) :is(.section-header, .about-content) p { color: #d1ded6; }
+:is(#nosotros, #galeria, #contacto) :is(.tag, h2 em) { color: var(--gold); }
+
+/* Información práctica */
+.quick-info { background: var(--paper); border-block: 1px solid var(--rule); }
+.quick-info-grid { gap: 0; grid-template-columns: 1fr 1.08fr 1.35fr 1fr; }
+.quick-item { gap: .85rem; border-radius: 0; padding: .65rem 1.35rem; }
+.quick-item + .quick-item { border-left: 1px solid var(--rule); }
+.quick-item i { border-radius: 50%; background: transparent; border: 1px solid #cdb47d; width: 45px; height: 45px; color: var(--brass); }
+.quick-item h4 { color: var(--pine); font-size: 1rem; font-weight: 600; }
+.quick-item p, .quick-item .schedule-row { color: #495d50; font-size: .89rem; }
+.quick-item .schedule-row { gap: .4rem; }
+.schedule-row.closed .time { color: #aa4834; }
+.quick-link-card:hover i { background: var(--pine); color: var(--gold); }
+
+/* Retrato del vivero */
+.about-grid { gap: clamp(2rem, 6vw, 6rem); grid-template-columns: 1fr 1fr; }
+.about-content h2, .faq-grid h2 { font: 400 clamp(2.4rem, 4vw, 4rem)/1.12 Bodoni, serif; margin-bottom: 1.4rem; }
+.about-content h2 em { display: block; }
+.about-content p { font-weight: 300; line-height: 1.7; font-size: 1.08rem; }
+.about-images { position: relative; display: block; width: 100%; aspect-ratio: .96; }
+.about-images::before {
+  content:""; position:absolute; inset: 0 17% 8% 0;
+  border: 1px solid #dbba75bd; border-radius: 50% 50% 4px 4px / 43% 43% 4px 4px;
+}
+#nosotros .about-images img { position: absolute; min-height: 0; animation: none; object-fit: cover; }
+#nosotros .about-images img:first-child {
+  inset: 2% 19% 10% 2%; width: 79%; height: 88%;
+  border-radius: 50% 50% 3px 3px / 43% 43% 3px 3px;
+}
+#nosotros .about-images img:nth-child(2) {
+  right: 0; bottom: 0; width: 44%; height: 53%; border: 6px solid #062d21;
+  outline: 1px solid #c7a665; border-radius: 50% 50% 4px 4px / 42% 42% 4px 4px;
+}
+.about-list { margin: 1.5rem 0 2rem; padding-block: 1.25rem; border-block: 1px solid var(--rule); }
+.about-list li { padding: 0; background: none; color: var(--cream); font-size: .95rem; font-weight: 400; }
+.about-list i { width: 1.1rem; color: var(--gold); }
+#nosotros .btn-main { background: linear-gradient(110deg, #efca84, #fff0ba, #e6b869); color: var(--pine); }
+
+/* Servicios y catálogo */
+#servicios, #faq { background: var(--paper); }
+.service-card, .product-card, .contact-panel, .map-panel {
+  border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 9px 28px #002c1810;
+}
+.service-card { display: flex; flex-direction: column; overflow: hidden; padding: 0 1.4rem 1.45rem; position: relative; }
+.service-photo { margin-inline: -1.4rem; overflow: hidden; }
+.service-photo img { width: 100%; aspect-ratio: 1.35; object-fit: cover; transition: transform .65s; }
+.service-card:hover img { transform: scale(1.06); }
+.service-card .icon, .service-card:hover .icon {
+  z-index: 1; margin-top: -1.7rem; background: var(--pine); color: var(--gold);
+  border: 3px solid white; width: 54px; height: 54px; border-radius: 50%;
+}
+.service-card h3, .product-content h3 { font: 400 1.5rem/1.2 Bodoni, serif; }
+.service-card p { margin-bottom: 1.4rem; }
+.service-card a, .ask {
+  display: inline-flex; gap: .7rem; align-items: center; margin-top: auto;
+  color: var(--primary-dark); font-weight: 600; min-height: 44px;
+}
+.service-card a { border-top: 1px solid var(--rule); justify-content: space-between; padding-top: 1rem; }
+.service-card a i { color: var(--brass); transition: transform .25s; }
+.service-card a:hover i { transform: translateX(4px); }
+.catalog { background: #fffefb; }
+.catalog .filter-btn { border-color: var(--rule); box-shadow: none; font-weight: 500; }
+.catalog .filter-btn:is(.active,:hover) { background: var(--pine); border-color: var(--pine); color: var(--cream); }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #062e2117; border-color: #d0af6b; }
+.product-badge { background: #04281fee; color: var(--gold); font-weight: 500; box-shadow: none; }
+.product-content h3 { font-size: 1.35rem; }
+.product-content p { line-height: 1.55; }
+.product-content .quote-add { font-size: .92rem; }
+.product-content .quote-add[aria-pressed=true] { background: var(--paper); }
+.catalog .search-bar-container { border: 1px solid #bda777; }
+
+/* Proyectos, dudas y visita */
+#galeria .gallery-item { border: 1px solid #eac78566; border-radius: 12px; height: clamp(220px, 21vw, 310px); }
+#galeria .gallery-overlay { padding: 1.6rem 1.2rem; background: linear-gradient(transparent 30%,#021d16ef); }
+.gallery-overlay h4 { font: 400 1.35rem/1.2 Bodoni, serif; }
+.gallery-section { background: #fffefb; }
+.carousel-wrapper h3 { font: 400 clamp(1.45rem, 3vw, 2rem)/1.25 Bodoni, serif; border-color: #c5a15a; }
+.carousel-item { border-radius: 12px; }
+.faq-grid { gap: 6vw; grid-template-columns: 4fr 6fr; }
+.faq-grid p { max-width: 26rem; color: #526154; }
+.ask { margin-top: 1rem; }
+.ask i { font-size: 1.4rem; }
+.faq-list { gap: 0; border-top: 1px solid #c5b795; }
+.faq-item { border: 0; border-bottom: 1px solid #c5b795; border-radius: 0; background: transparent; box-shadow: none; }
+.faq-question { padding: 1.35rem 0; font-weight: 500; font-size: 1.09rem; }
+.faq-question i { color: var(--brass); transition: transform .3s; }
+.faq-item.active i { transform: rotate(45deg); }
+.faq-answer { padding: 0; }
+.faq-answer p { max-width: 95%; }
+.faq-item.active .faq-answer { max-height: 32rem; }
+.contact-panel { background: var(--paper); }
+.contact-panel h3, .footer-brand h3 { font: 400 1.9rem/1.2 Bodoni, serif; }
+.contact-info-card { background: #fffdf7; border: 1px solid var(--rule); }
+footer { background: #021c14; border-top: 1px solid var(--rule); }
+footer :is(.footer-title, .footer-brand h3, .footer-contact-link i) { color: var(--gold); }
+@media (max-width: 1100px) {
+  .quick-info-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .quick-item:nth-child(3) { border-left: 0; }
+  .quick-item:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .about-list { grid-template-columns: 1fr; gap: .6rem; }
+}
+@media (max-width: 850px) {
+  .about-grid, .faq-grid { grid-template-columns: 1fr; }
+  .about-images { width: min(100%, 440px); margin-inline: auto; }
+  .about-content { max-width: 36rem; margin-inline: auto; }
+  .about-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 639px) {
+  .quick-info-grid, .services-grid, .about-list { grid-template-columns: 1fr; }
+  .quick-item { padding: 1rem .35rem; }
+  .quick-item + .quick-item { border-left: 0; border-top: 1px solid var(--rule); }
+  .section .tag { font-size: .67rem; gap: .5rem; }
+  .section-header .tag::after, .section .tag::before { width: 24px; }
+  .about-content h2, .faq-grid h2 { font-size: 2.15rem; }
+  .service-photo img { aspect-ratio: 1.75; }
+  .service-card p { margin-bottom: .8rem; }
+  .faq-grid { gap: 1.5rem; }
+  #galeria .gallery-item { height: 265px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section *, .quick-info * { animation: none !important; transition: none !important; }
+}
+
+/* El encabezado sigue accesible sin cubrir el contenido con botones flotantes. */
+html, body { overflow-x: clip; }
+html { scroll-padding-top: var(--bar); }
+.mobile-chat { display: none; }
+@media (max-width: 1100px) {
+  body > .btn-whatsapp, body > #btnTop { display: none; }
+  .header-inner { gap: .3rem; }
+  .header-inner .logo { max-width: calc(100% - 100px); }
+  .mobile-chat {
+    margin-left: auto; width: 44px; height: 44px; display: grid;
+    place-items: center; color: var(--gold); font-size: 1.5rem;
+  }
+  :is(#nosotros, #galeria, #contacto)::before { background-size: min(48%, 320px) auto; opacity: .08; }
+}
+@media (max-width: 380px) {
+  .header-inner .logo { gap: .4rem; }
+  .header-inner .logo span { font-size: 1.05rem; }
+  .header-inner .logo svg { width: 32px; }
+}
