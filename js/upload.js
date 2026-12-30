@@ -1,11 +1,16 @@
 ﻿import { auth } from "./firebase-auth.js";
 
-export async function uploadImage(file) {
+export const uploadImage = file => sendImage(file, false);
+export const testUpload = () => sendImage(null, true);
+
+async function sendImage(file, test) {
   if (!auth.currentUser) throw new Error("Inicia sesión de nuevo.");
-  if (file.size > 4 * 1024 * 1024) throw new Error("Elige una foto de hasta 4 MB.");
+  if (!test && file.size > 4 * 1024 * 1024) throw new Error("Elige una foto de hasta 4 MB.");
+  const headers = { Authorization: "Bearer " + await auth.currentUser.getIdToken() };
+  if (test) headers["X-Vivero-Test"] = "1";
   const response = await fetch("/.netlify/functions/upload", {
     method: "POST",
-    headers: { Authorization: "Bearer " + await auth.currentUser.getIdToken() },
+    headers,
     body: file,
   });
   const result = await response.json().catch(() => ({}));

@@ -3,9 +3,12 @@ import upload from "../netlify/functions/upload.mjs";
 import { adminUid } from "../js/admin-access.js";
 const request = (body, headers={authorization:"Bearer demo"}) => new Request("https://example.com/", {method:"POST",body,headers});
 let uid="otro", uploads=0;
-global.fetch=async url=>{
+let expiry, size;
+global.fetch=async (url, options)=>{
  if (url.startsWith("https://identitytoolkit.googleapis.com/")) return Response.json({users:[{localId:uid}]});
  uploads++;
+ expiry=new URL(url).searchParams.get("expiration");
+ size=options.body.get("image").size;
  return Response.json({data:{url:"https://i.ibb.co/example.jpg"}});
 };
 delete process.env.IMGBB_API_KEY;
@@ -18,4 +21,10 @@ assert.equal((await upload(request("texto"))).status,415);
 assert.equal(uploads,0);
 assert.equal((await upload(request(Buffer.from("ffd8ff","hex")))).status,200);
 assert.equal(uploads,1);
+assert.equal(expiry,null);
+assert.equal((await upload(request("",{"X-Vivero-Test":"1"}))).status,401);
+assert.equal((await upload(request("ignored",{authorization:"Bearer demo","X-Vivero-Test":"1"}))).status,200);
+assert.equal(expiry,"600");
+assert.equal(size,68);
+assert.equal(uploads,2);
 console.log("Pruebas simuladas de subida correctas");

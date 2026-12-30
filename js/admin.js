@@ -82,6 +82,25 @@ btnLogout.addEventListener("click", () => {
   signOut(auth).then(() => { if (!local) location.replace("admin.html"); });
 });
 
+if (!local) {
+  document.getElementById("photoCheck").hidden = false;
+  const button = document.getElementById("testUpload");
+  const result = document.getElementById("uploadStatus");
+  button.onclick = async () => {
+    button.disabled = true;
+    result.textContent = "Verificando la sesión y la subida…";
+    try {
+      const { testUpload } = await import("./upload.js");
+      await testUpload();
+      result.textContent = "Sesión verificada. ImgBB aceptó la imagen de prueba.";
+    } catch (error) {
+      result.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
 // Preview de Imagen
 plantImageInput.addEventListener("change", (e) => {
   const file = e.target.files[0];

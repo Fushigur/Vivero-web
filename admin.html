@@ -142,6 +142,12 @@
 
               <div class="form-group">
                 <label>Fotografía (JPG/PNG, hasta 4 MB)</label>
+                <details id="photoCheck" hidden style="margin: 0 0 12px; font-size: .88rem">
+                  <summary style="cursor:pointer">Comprobar conexión con ImgBB</summary>
+                  <p>Sube un píxel de prueba con caducidad de 10 minutos. Tu foto y el catálogo quedan intactos.</p>
+                  <button type="button" id="testUpload" class="btn-outline">Probar subida</button>
+                  <p id="uploadStatus" role="status"></p>
+                </details>
                 <div class="upload-area" id="uploadArea">
                   <input
                     type="file"
