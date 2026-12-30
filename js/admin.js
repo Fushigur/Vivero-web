@@ -1,11 +1,8 @@
-import { auth, db } from "./firebase-config.js";
-import {
-  signInWithEmailAndPassword,
+import { adminUid } from "./admin-access.js";
+import { escapeHtml, photo } from "./media.js";
+import { local, uploadImage, auth, db,
   onAuthStateChanged,
-  signOut,
-} from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
-import {
-  collection,
+  signOut, collection,
   addDoc,
   serverTimestamp,
   getDocs,
@@ -14,21 +11,12 @@ import {
   deleteDoc,
   updateDoc,
   doc,
-  setDoc,
-} from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
+  setDoc } from "./backend.js";
 
 // DOM Elements
 const loginSection = document.getElementById("loginSection");
 const dashboardSection = document.getElementById("dashboardSection");
 const btnLogout = document.getElementById("btnLogout");
-
-const loginForm = document.getElementById("loginForm");
-const loginEmail = document.getElementById("loginEmail");
-const loginPassword = document.getElementById("loginPassword");
-const btnLogin = document.getElementById("btnLogin");
-const loginError = document.getElementById("loginError");
-const btnTogglePassword = document.getElementById("btnTogglePassword");
-const togglePasswordIcon = document.getElementById("togglePasswordIcon");
 
 const btnOpenCategoryModal = document.getElementById("btnOpenCategoryModal");
 const btnCloseCategoryModal = document.getElementById("btnCloseCategoryModal");
@@ -64,8 +52,12 @@ const plantCategoryInput = document.getElementById("plantCategory");
 const plantBadgeInput = document.getElementById("plantBadge");
 const plantDescriptionInput = document.getElementById("plantDescription");
 
-// Control de Sesión Acual
+if (local) document.getElementById("environment").textContent = "Catálogo local · Pruebas";
 onAuthStateChanged(auth, (user) => {
+  if (user && !local && user.uid !== adminUid) {
+    signOut(auth);
+    return;
+  }
   if (user) {
     // Está logueado
     loginSection.classList.remove("show");
@@ -85,42 +77,9 @@ onAuthStateChanged(auth, (user) => {
   }
 });
 
-// Mostrar/Ocultar Contraseña
-if (btnTogglePassword && loginPassword && togglePasswordIcon) {
-  btnTogglePassword.addEventListener("click", () => {
-    const isPassword = loginPassword.type === "password";
-    loginPassword.type = isPassword ? "text" : "password";
-    togglePasswordIcon.className = isPassword ? "fas fa-eye-slash" : "fas fa-eye";
-  });
-}
-
-// Iniciar Sesión
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  loginError.textContent = "";
-  btnLogin.disabled = true;
-  btnLogin.innerHTML = 'Verificando... <i class="fas fa-spinner fa-spin"></i>';
-
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      loginEmail.value,
-      loginPassword.value,
-    );
-    // onAuthStateChanged manejará el cambio de pantalla
-  } catch (error) {
-    loginError.textContent =
-      "Credenciales incorrectas o usuario no encontrado.";
-    console.error(error);
-  } finally {
-    btnLogin.disabled = false;
-    btnLogin.innerHTML = 'Entrar al Sistema <i class="fas fa-arrow-right"></i>';
-  }
-});
-
 // Cerrar Sesión
 btnLogout.addEventListener("click", () => {
-  signOut(auth);
+  signOut(auth).then(() => { if (!local) location.replace("admin.html"); });
 });
 
 // Preview de Imagen
@@ -154,32 +113,14 @@ addPlantForm.addEventListener("submit", async (e) => {
 
   try {
     btnSubmitPlant.disabled = true;
-    btnSubmitPlant.textContent = "Guardando resolviendo base de datos...";
+    btnSubmitPlant.textContent = "Guardando planta…";
     showMsg("", true);
 
     let finalImageUrl = currentImageUrl; // Si no cambia la foto, mantendremos la actual
 
     // 1. Subir imagen a ImgBB si hubo una NUEVA imagen
     if (selectedFile) {
-      const formData = new FormData();
-      formData.append("image", selectedFile);
-
-      const imbbResponse = await fetch(
-        "https://api.imgbb.com/1/upload?key=a54443db809f2172b0f1ab270b94eeff",
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
-
-      const imgbbData = await imbbResponse.json();
-      if (!imgbbData.success) {
-        throw new Error(
-          "ImgBB falló: " +
-            (imgbbData.error ? imgbbData.error.message : "Desconocido"),
-        );
-      }
-      finalImageUrl = imgbbData.data.url;
+      finalImageUrl = await uploadImage(selectedFile);
     }
 
     // Obtener los valores del form
@@ -222,13 +163,13 @@ addPlantForm.addEventListener("submit", async (e) => {
     btnSubmitPlant.disabled = false;
     btnSubmitPlant.textContent = editModeId
       ? "Guardar Cambios"
-      : "Subir al Catálogo Público";
+      : "Guardar planta";
   }
 });
 
 const Toast = Swal.mixin({
   toast: true,
-  position: "top-end",
+  position: "bottom-end",
   showConfirmButton: false,
   timer: 3000,
   timerProgressBar: true,
@@ -290,17 +231,17 @@ async function loadPlants() {
       row.className = "admin-plant-row";
       row.innerHTML = `
         <div class="admin-plant-info">
-          <img src="${data.imageUrl}" alt="${data.name}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%232f6f1f\'><rect width=\'100\' height=\'100\' fill=\'%23f4faf0\'/><path d=\'M50 25c-8.3 0-15 6.7-15 15 0 5 2.5 9.5 6.3 12.2l-3.3 22.8h24l-3.3-22.8c3.8-2.7 6.3-7.2 6.3-12.2 0-8.3-6.7-15-15-15zm0 5c5.5 0 10 4.5 10 10 0 3.7-2 6.8-5 8.7V38c0-1.7-1.3-3-3-3s-3 1.3-3 3v10.7c-3-1.9-5-5-5-8.7 0-5.5 4.5-10 10-10zm-6 40l1.8-12h8.4l1.8 12H44z\' fill=\'%232f6f1f\'/></svg>';" />
+          <img src="${escapeHtml(photo(data.imageUrl))}" loading="lazy" alt="${escapeHtml(data.name)}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%232f6f1f\'><rect width=\'100\' height=\'100\' fill=\'%23f4faf0\'/><path d=\'M50 25c-8.3 0-15 6.7-15 15 0 5 2.5 9.5 6.3 12.2l-3.3 22.8h24l-3.3-22.8c3.8-2.7 6.3-7.2 6.3-12.2 0-8.3-6.7-15-15-15zm0 5c5.5 0 10 4.5 10 10 0 3.7-2 6.8-5 8.7V38c0-1.7-1.3-3-3-3s-3 1.3-3 3v10.7c-3-1.9-5-5-5-8.7 0-5.5 4.5-10 10-10zm-6 40l1.8-12h8.4l1.8 12H44z\' fill=\'%232f6f1f\'/></svg>';" />
           <div>
-            <h4>${data.name}</h4>
-            <span>${data.category}</span>
+            <h4>${escapeHtml(data.name)}</h4>
+            <span>${escapeHtml(data.category)}</span>
           </div>
         </div>
         <div class="admin-actions">
-          <button class="btn-edit" data-id="${id}" title="Editar Planta">
+          <button class="btn-edit" data-id="${escapeHtml(id)}" title="Editar Planta">
             <i class="fas fa-edit"></i>
           </button>
-          <button class="btn-delete" data-id="${id}" title="Borrar Planta">
+          <button class="btn-delete" data-id="${escapeHtml(id)}" title="Borrar Planta">
             <i class="fas fa-trash-alt"></i>
           </button>
         </div>
@@ -317,7 +258,7 @@ async function loadPlants() {
         plantBadgeInput.value = data.badge;
         plantDescriptionInput.value = data.description;
 
-        imagePreview.src = data.imageUrl;
+        imagePreview.src = photo(data.imageUrl);
         imagePreview.classList.remove("hidden");
         uploadText.textContent = "Haz clic para cambiar imagen (opcional)";
 
@@ -383,7 +324,7 @@ function resetEditMode() {
   editModeId = null;
   currentImageUrl = null;
   formTitle.textContent = "Agregar Nueva Planta";
-  btnSubmitPlant.textContent = "Subir al Catálogo Público";
+  btnSubmitPlant.textContent = "Guardar planta";
   btnCancelEdit.classList.add("hidden");
   uploadText.textContent = "Haz clic para seleccionar la imagen";
 }
@@ -572,7 +513,7 @@ if (btnImportBatch) {
 
     const result = await Swal.fire({
       title: "¿Importar catálogo?",
-      text: `¿Quieres importar automáticamente estas ${plantsToImport.length} plantas al catálogo de Firebase?`,
+      text: `¿Quieres importar automáticamente estas ${plantsToImport.length} plantas al catálogo?`,
       icon: "question",
       showCancelButton: true,
       confirmButtonColor: "#2b5e3e",
@@ -593,7 +534,7 @@ if (btnImportBatch) {
           category: plant.category,
           badge: plant.badge,
           description: plant.description,
-          imageUrl: `./assets/images/${plant.img}`,
+          imageUrl: `./assets/webp/assets/images/${plant.img}.webp`,
           createdAt: serverTimestamp(),
         });
       }
@@ -736,8 +677,8 @@ function renderCategoryManageList() {
     });
 
     item.innerHTML = `
-      <span>${cat.name}</span>
-      <button type="button" class="btn-delete-cat" data-id="${cat.id}" style="background: none; border: none; color: #e63946; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px; border-radius: 50%; font-size: 0.85rem; width: 18px; height: 18px; transition: all 0.2s;" title="Eliminar Categoría" onmouseover="this.style.background='rgba(230,57,70,0.1)'; this.style.color='#d90429';" onmouseout="this.style.background='transparent'; this.style.color='#e63946';">
+      <span>${escapeHtml(cat.name)}</span>
+      <button type="button" class="btn-delete-cat" data-id="${escapeHtml(cat.id)}" style="background: none; border: none; color: #e63946; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px; border-radius: 50%; font-size: 0.85rem; width: 18px; height: 18px; transition: all 0.2s;" title="Eliminar Categoría" onmouseover="this.style.background='rgba(230,57,70,0.1)'; this.style.color='#d90429';" onmouseout="this.style.background='transparent'; this.style.color='#e63946';">
         <i class="fas fa-times"></i>
       </button>
     `;

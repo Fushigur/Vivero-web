@@ -10,68 +10,67 @@
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍃</text></svg>"
     />
     <!-- Mismos estilos básicos de tipografía -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      href="./assets/vendor/fontawesome-free/css/all.min.css"
     />
     <link rel="stylesheet" href="./css/admin.css" />
-  </head>
+    <link rel="stylesheet" href="./css/responsive.css" media="screen">
+    <link rel="stylesheet" href="./css/admin-theme.css">
+</head>
   <body>
     <!-- PANTALLA DE LOGIN FULLSCREEN -->
     <section id="loginSection" class="login-split-screen show">
       <div class="login-split-left">
-        <img src="./assets/images/login-illustration.png" alt="Invernadero Tropical" class="login-illustration" />
         <div class="login-left-content">
-          <h2>Bienvenido al Sistema</h2>
-          <p>Gestiona tu vivero con amor, controlando el inventario de manera fluida y profesional.</p>
+          <span>Vivero</span><h2>Elizabeht Flores</h2>
+          <p>Playa del Carmen, México</p>
         </div>
       </div>
       <div class="login-split-right">
         <div class="login-form-container">
           <div class="login-header">
             <i class="fas fa-leaf login-logo-icon"></i>
-            <h2>Iniciar Sesión</h2>
-            <p>Ingresa tus credenciales de Firebase para continuar.</p>
+            <h2>Iniciar sesión</h2>
+            <p>Acceso exclusivo para la administración del vivero.</p>
           </div>
           
           <form id="loginForm">
             <div class="form-group floating-group">
               <input
                 type="email"
-                id="loginEmail"
+                id="loginEmail" autocomplete="username"
                 required
                 placeholder=" "
                 class="floating-input"
               />
-              <label class="floating-label">Correo Electrónico</label>
+              <label class="floating-label" for="loginEmail">Correo electrónico</label>
             </div>
             <div class="form-group floating-group" style="position: relative;">
               <input
                 type="password"
-                id="loginPassword"
+                id="loginPassword" autocomplete="current-password"
                 required
                 placeholder=" "
                 class="floating-input"
                 style="padding-right: 45px;"
               />
-              <label class="floating-label">Contraseña</label>
-              <button type="button" id="btnTogglePassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray); cursor: pointer; display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; font-size: 1.1rem; transition: color 0.3s; z-index: 5;" tabindex="-1">
+              <label class="floating-label" for="loginPassword">Contraseña</label>
+              <button type="button" id="btnTogglePassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray); cursor: pointer; display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; font-size: 1.1rem; transition: color 0.3s; z-index: 5;" aria-label="Mostrar contraseña">
                 <i class="fas fa-eye" id="togglePasswordIcon"></i>
               </button>
             </div>
             
             <button type="submit" class="btn-primary btn-login-animated" id="btnLogin">
-              Entrar al Sistema <i class="fas fa-arrow-right"></i>
+              Entrar al panel <i class="fas fa-arrow-right"></i>
             </button>
-            <div id="loginError" class="error-msg"></div>
+            <button type="button" id="resetPassword">Olvidé mi contraseña</button>
+            <div id="loginError" role="status" class="error-msg"></div>
           </form>
           
           <div class="login-footer-link">
-            <a href="index.html"><i class="fas fa-arrow-left"></i> Volver a la Tienda</a>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Volver a la tienda</a>
           </div>
         </div>
       </div>
@@ -80,7 +79,7 @@
     <!-- PANTALLA PRINCIPAL DEL ADMIN -->
     <div class="admin-container hidden" id="dashboardSection">
       <header class="admin-header">
-        <h1>🌱 Vivero Admin</h1>
+        <div><small id="environment">Catálogo publicado</small><h1>Elizabeht Flores</h1></div>
         <div style="display: flex; gap: 10px; align-items: center;">
           <a href="index.html" class="btn-outline" style="text-decoration: none; padding: 0.5rem 1rem; font-size: 0.9rem;">
             <i class="fas fa-home"></i> Volver a la Tienda
@@ -96,7 +95,7 @@
         <div class="dashboard-grid">
           <!-- Columna Izquierda: Formulario -->
           <div class="dashboard-sidebar">
-            <h2 id="formTitle">Agregar Nueva Planta</h2>
+            <h2 id="formTitle">Agregar planta</h2>
             <form id="addPlantForm">
               <div class="form-grid-single">
                 <div class="form-group">
@@ -122,11 +121,10 @@
                 </div>
 
                 <div class="form-group">
-                  <label>Texto de Resalte (Badge)</label>
+                  <label>Etiqueta (opcional)</label>
                   <input
                     type="text"
                     id="plantBadge"
-                    required
                     placeholder="Ej: Top Ventas, Novedad..."
                   />
                 </div>
@@ -149,7 +147,6 @@
                     type="file"
                     id="plantImage"
                     accept="image/*"
-                    required
                   />
                   <div class="upload-feedback">
                     <i class="fas fa-cloud-upload-alt"></i>
@@ -167,7 +164,7 @@
                 class="btn-primary btn-large"
                 id="btnSubmitPlant"
               >
-                Subir al Catálogo Público
+                Guardar planta
               </button>
               <button
                 type="button"
@@ -193,10 +190,10 @@
 
             <div class="list-header">
               <h2 class="section-title" style="margin-top: 0">
-                Inventario Actual
+                Inventario
               </h2>
               <button type="button" id="btnImportBatch" class="btn-outline">
-                <i class="fas fa-magic"></i> Importar Lote
+                <i class="fas fa-magic"></i> Importar lote
               </button>
             </div>
 
@@ -206,7 +203,7 @@
                 <input
                   type="text"
                   id="searchPlant"
-                  placeholder="Buscar planta por nombre o categoría..."
+                  aria-label="Buscar planta por nombre o categoría" placeholder="Buscar plantas..."
                   class="search-input-premium"
                 />
               </div>
@@ -251,7 +248,7 @@
         <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem; color: var(--primary); font-family: inherit; font-weight: 700; display: flex; align-items: center; gap: 8px;">
           <i class="fas fa-folder-open"></i> Administrar Categorías
         </h3>
-        <p style="color: var(--gray); font-size: 0.92rem; margin-bottom: 1.8rem; line-height: 1.45;">Crea nuevas categorías para tus plantas o elimina las que ya no utilices. Los cambios se verán al instante en los filtros del catálogo público.</p>
+        <p style="color: var(--gray); font-size: 0.92rem; margin-bottom: 1.8rem; line-height: 1.45;">Crea nuevas categorías para tus plantas o elimina las que ya no utilices. Los cambios se verán al instante al recargar el catálogo.</p>
         
         <!-- Formulario para agregar -->
         <div style="display: flex; justify-content: space-between; margin-bottom: 1.8rem; width: 100%; align-items: center;">
@@ -272,8 +269,9 @@
     </div>
 
     <!-- SweetAlert2 para alertas modernas -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./assets/vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
     <!-- El script como módulo para usar imports de firebase -->
+    <script type="module" src="./js/login.js"></script>
     <script type="module" src="./js/admin.js"></script>
   </body>
 </html>

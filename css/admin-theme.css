@@ -1,0 +1,70 @@
+@font-face {
+  font-family: Outfit; font-weight: 100 900; font-display: swap;
+  src: url("../assets/vendor/outfit/outfit-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Bodoni; font-display: swap;
+  src: url("../assets/vendor/bodoni-moda/bodoni-moda-latin-400-normal.woff2") format("woff2");
+}
+:root {
+  --bg: #f7f5ed; --primary: #104c36; --dark: #062f22; --gray: #50625a;
+  --border: #d7ded7; --gold: #edce8e;
+}
+.login-split-screen { width: 100%; height: 100dvh; overflow: auto; background: var(--bg); }
+.login-split-left {
+  background: linear-gradient(#001c1070, #001c10d9), url("../assets/webp/Vivero Ejido Photos/Nuevas fotos/Camino central de vivero.jpg.webp") center / cover;
+  color: white; padding: 2rem;
+}
+.login-left-content { color: #fffaf0; }
+.login-left-content span, #environment {
+  color: var(--gold); font: 500 .75rem/2 Outfit, sans-serif; letter-spacing: .28em; text-transform: uppercase;
+}
+.login-left-content h2 { font: 400 clamp(2.5rem,4.4vw,5rem)/1.2 Bodoni, serif; margin: 1rem auto; }
+.login-left-content p { letter-spacing: .12em; font-weight: 300; }
+.login-split-right { padding: clamp(1.25rem, 5vw, 5rem); background: #fffcf5; }
+.login-header { margin-bottom: 2rem; }
+.login-logo-icon { color: var(--gold); background: var(--dark); font-size: 1.7rem; }
+.login-header h2 { font: 400 2.5rem/1.2 Bodoni, serif; }
+.login-form-container .floating-input { background: white; border-width: 1px; }
+.login-form-container .floating-label { border-radius: .35rem; }
+#resetPassword {
+  display: block; margin: .75rem auto 0; padding: .75rem; cursor: pointer;
+  color: var(--primary); font-size: .98rem; text-decoration: underline;
+  text-underline-offset: .25rem; background: none; border: 0;
+}
+#loginError { color: #684717; line-height: 1.45; font-size: .97rem; text-align: center; }
+#loginError:empty { display: none; }
+.login-footer-link { margin-top: 1.25rem; }
+.admin-header {
+  padding: 1.5rem 2rem; border-radius: 18px; gap: 1rem;
+  background: #052b20 url("./palma.svg") 50% 42% / 165px auto no-repeat;
+}
+.admin-header h1 { color: #fff9e9; font: 400 clamp(1.65rem,3vw,2.35rem)/1.3 Bodoni, serif; }
+.admin-header #btnLogout, .admin-header .btn-outline {
+  color: var(--gold); border: 1px solid #eac77a80; background: #052b20; border-radius: 999px;
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.admin-header #btnLogout:hover, .admin-header .btn-outline:hover { background: var(--gold); color: var(--dark); }
+.stats-card { background: linear-gradient(120deg, #063426, #175640); }
+.stat-icon { color: var(--gold); background: #ffffff14; }
+.dashboard-panel h2, .modal-content h3 { font: 400 1.65rem/1.2 Bodoni, serif; }
+.dashboard-sidebar, .dashboard-main { border: 1px solid #d6bc883d; box-shadow: 0 8px 22px #0427180a; }
+.btn-primary, .btn-login-animated { background: var(--primary); color: #fffdf6; }
+.btn-primary:hover { background: var(--dark); }
+@media (max-width:900px) {
+  .login-split-left { flex: none; padding: 1.4rem 1rem; }
+  .login-left-content h2 { font-size: 2rem; margin: .25rem 0; }
+  .login-left-content p { display: none; }
+  .login-split-right { flex: 1 0 auto; }
+  .login-header h2 { font-size: 2rem; }
+  .admin-header { padding: 1.25rem; background-image: none; }
+  #environment { letter-spacing: .12em; }
+}
+@media (max-height: 600px) {
+  .login-split-left { display: none; }
+  .login-split-right { align-items: flex-start; padding: 1.5rem; }
+  .login-logo-icon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-split-screen.show, .login-form-container { animation: none; }
+}

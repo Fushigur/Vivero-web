@@ -1,0 +1,138 @@
+/* Tienda */
+@media screen and (max-width: 1100px) {
+  .btn-whatsapp.near-actions, body:has(#mainNav.show) :is(.btn-whatsapp, .btn-top, #quoteOpen) { display: none; }
+  #mainNav {
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: .25rem;
+    padding: .75rem 1rem;
+  }
+  #mainNav a { display: flex; align-items: center; min-height: 44px; }
+  #mainNav .btn-main { justify-content: center; }
+  .menu-btn, .quiz-modal-close, .lightbox-close { min-width: 44px; min-height: 44px; }
+  .hero-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-grid, .gallery-grid, .quick-info-grid, .services-grid, .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-grid > *, .quick-info-grid > *, .footer-grid > *, .contact-wrapper > * { min-width: 0; }
+  .quick-item, .contact-info-card, .footer-grid { overflow-wrap: anywhere; }
+  .hero-bg { transform: none !important; }
+  .carousel-item { max-width: 88%; }
+  .filter-buttons { gap: .5rem; }
+  .filter-btn { min-height: 44px; padding: .6rem 1rem; }
+  .quiz-modal { padding: .75rem; grid-template-columns: minmax(0, 1fr); }
+  .quiz-modal-content, #quoteDialog {
+    max-height: calc(100dvh - 1.5rem);
+    overscroll-behavior: contain;
+    overflow-y: auto;
+  }
+  #quoteList input, #quoteList button { min-height: 44px; }
+  #quoteOpen { bottom: calc(.75rem + env(safe-area-inset-bottom)); max-width: calc(100% - 6rem); }
+  .lightbox img { max-height: 80dvh; }
+  .quiz-modal-content { padding: 1.25rem; }
+  .quiz-header { padding-top: 2.6rem; }
+  .quiz-results-container { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+}
+@media screen and (min-width: 900px) and (max-width: 1100px) {
+  .catalog-grid, .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 639px) {
+  .hero-cards, .hero-actions, .catalog-grid, .gallery-grid, .services-grid, .quick-info-grid, .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-cards { gap: .6rem; }
+  .hero-card { padding: .8rem 1rem; }
+  .catalog-controls { flex-direction: column; align-items: stretch; gap: .8rem; margin-bottom: 1.2rem; }
+  .search-bar-container, #catalogSearchInput { min-width: 0; }
+  .btn-quiz-cta { justify-content: center; white-space: normal; }
+  .filter-btn { font-size: .9rem; padding-inline: .8rem; }
+  .quiz-header h2 { font-size: 1.5rem; }
+  .quiz-step h3 { font-size: 1.15rem; }
+  .quiz-option-card { padding: 1rem; }
+  #quoteOpen { font-size: .9rem; left: .75rem; }
+  #quoteTitle { font-size: 1.35rem; }
+}
+@media screen and (max-height: 500px) and (max-width: 1100px) {
+  .header-inner { min-height: 56px; }
+  #mainNav { max-height: calc(100dvh - 76px); }
+  .quiz-header p { display: none; }
+  .quiz-header { margin-bottom: .5rem; padding: 0 3rem; }
+  .quiz-header h2 { font-size: 1.3rem; }
+}
+@media (pointer: coarse) {
+  .carousel-item-caption { opacity: 1; transform: none; }
+  .carousel-item:hover .carousel-item-caption { opacity: 1; }
+  input, textarea, select, #catalogSearchInput, .form-group input, .form-group textarea, .form-group select {
+    font-size: 16px;
+  }
+}
+
+/* Administración */
+@media screen and (max-width: 1024px) {
+  .search-input-premium { min-width: 0; width: 100%; }
+  .dashboard-sidebar, .dashboard-main { min-width: 0; padding: clamp(1rem, 3vw, 1.75rem); }
+  .dashboard-sidebar { position: static; }
+  .admin-plant-info { min-width: 0; overflow-wrap: anywhere; }
+  .admin-actions { flex-shrink: 0; }
+  .admin-actions button, #btnOpenCategoryModal, #btnCloseCategoryModal { min-height: 44px; min-width: 44px; }
+  .modal-content { max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; }
+  #newCategoryInput { min-width: 0; }
+  .modal-actions { flex-wrap: wrap; }
+}
+
+/* Documentos. Los estilos de pantalla no alteran las medidas de impresión. */
+@media screen and (max-width: 900px) {
+  .quote-sheet { padding: 1.5rem clamp(.75rem, 3vw, 2rem); }
+  .quote-sheet, .company-info, .quote-meta-card, .client-field, .terms-box, .totals-box { min-width: 0; overflow-wrap: anywhere; }
+  .quote-header { gap: 1rem; }
+  .company-info { flex: 1 1 350px; }
+  .quote-meta-card { flex: 1 1 235px; }
+  .action-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .action-buttons .btn, .toolbar .btn { justify-content: center; min-height: 44px; }
+  .quote-bottom-grid { grid-template-columns: 1fr; }
+  .quote-footer { justify-content: center; }
+  .table-input, .client-input { font-size: 16px; min-height: 44px; }
+  .table-input { border: 1px solid #cbd9d0; padding: .5rem; background: white; }
+  .quote-table, .quote-table tbody { display: block; }
+  .quote-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .quote-table tbody tr {
+    display: grid; gap: .5rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas: "num action" "desc desc" "qty price" "total total";
+    padding: .75rem; margin-bottom: 1rem;
+    border: 1px solid #d2dfd7; border-radius: 14px; background: #f8faf8;
+  }
+  .quote-table td { width: auto; min-width: 0; padding: 0; text-align: left; align-self: center; }
+  .quote-table .col-num { grid-area: num; color: var(--primary); }
+  .quote-table .col-num::before { content: "Concepto "; }
+  .quote-table .col-desc { grid-area: desc; }
+  .quote-table .col-action { grid-area: action; justify-self: end; }
+  .quote-table .col-qty { grid-area: qty; }
+  .quote-table .col-qty::before { content: "Cantidad"; }
+  .quote-table .col-price { grid-area: price; }
+  .quote-table .col-price::before { content: "Precio unitario"; }
+  .quote-table .col-total { grid-area: total; text-align: right; font-size: 1rem; padding-top: .5rem; }
+  .quote-table .col-total::before { content: "Importe "; float: left; }
+  .quote-table .item-subtitle textarea { width: 100%; font-size: 16px; margin-top: .4rem; }
+  .btn-del-row { width: 44px; min-height: 44px; opacity: 1; }
+  .btn-add-item { min-height: 44px; }
+  .toolbar, .cards-container { max-width: 100%; }
+}
+@media screen and (max-width: 560px) {
+  .action-buttons, .client-grid { grid-template-columns: minmax(0, 1fr); }
+  .company-name { font-size: 1.2rem; }
+  .company-logo-badge { flex-shrink: 0; }
+  .client-section, .terms-box, .totals-box, .top-actions-bar { padding: .85rem; }
+  .total-row, .grand-total-row, .meta-row { flex-wrap: wrap; gap: .35rem; }
+  .quote-footer { gap: 2.5rem; }
+  .toolbar { flex-direction: column; align-items: stretch; padding: 1rem; }
+  .toolbar h1 { margin-right: 0; }
+}
+@media screen and (max-width: 399px) {
+  .card-wrap { zoom: .88; }
+}
+@media screen and (max-width: 359px) {
+  .card-wrap { zoom: .77; }
+}
