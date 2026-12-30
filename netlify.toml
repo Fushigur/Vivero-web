@@ -3,6 +3,8 @@
   publish = "dist"
 
 [build.environment]
+  # Solo el identificador web de Firebase usado por el SDK p?blico.
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDHasrMZXKWaJYQI9-evDYh59oANrp1UII"
   NODE_VERSION = "22"
 
 [[headers]]
